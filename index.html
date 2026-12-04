@@ -38,9 +38,35 @@
       justify-content: center;
     }
 
-    .container {
+    .page-layout {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1280px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .main-column {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .side-column {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 28px;
+    }
+
+    @media (max-width: 960px) {
+      .page-layout {
+        flex-direction: column;
+      }
+
+      .side-column {
+        width: 100%;
+        position: static;
+      }
     }
 
     .plaque {
@@ -253,65 +279,48 @@
     }
 
     .lb-icon {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 4px;
       object-fit: cover;
-      border: 1px solid rgba(201, 162, 75, 0.42);
+      border: 1px solid rgba(201, 162, 75, 0.38);
       background: rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
     .leaderboard-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (max-width: 720px) {
-      .leaderboard-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .lb-card {
-      background: linear-gradient(135deg, rgba(33, 28, 23, 0.95) 0%, rgba(21, 18, 16, 0.98) 100%);
-      border: 1px solid rgba(201, 162, 75, 0.22);
-      border-radius: 5px;
-      padding: 12px 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .lb-card {
+      background: #181412;
+      border: 1px solid rgba(201, 162, 75, 0.2);
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .lb-card:hover {
       border-color: var(--gold);
-      background: linear-gradient(135deg, rgba(42, 35, 28, 0.98) 0%, rgba(25, 21, 18, 1) 100%);
+      background: #221c18;
     }
 
     .lb-card.active-unit {
       border-color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(201, 162, 75, 0.22);
-    }
-
-    .lb-card.top-1 {
-      border-color: rgba(228, 193, 112, 0.65);
-      background: linear-gradient(135deg, rgba(54, 42, 22, 0.95) 0%, rgba(22, 18, 15, 0.98) 100%);
-    }
-
-    .lb-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      background: #251f19;
     }
 
     .lb-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -319,66 +328,24 @@
       font-family: "Cinzel", serif;
       font-size: 0.78rem;
       font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 3px;
-      background: rgba(201, 162, 75, 0.14);
-      border: 1px solid rgba(201, 162, 75, 0.35);
       color: var(--gold-bright);
       flex-shrink: 0;
     }
 
-    .lb-card.top-1 .lb-pos {
-      background: linear-gradient(180deg, #e4c170 0%, #b58d35 100%);
-      color: #14100b;
-      border-color: #f3da9b;
-    }
-
-    .lb-card.top-2 .lb-pos {
-      background: rgba(212, 212, 216, 0.16);
-      color: #e4e4e7;
-      border-color: rgba(212, 212, 216, 0.4);
-    }
-
-    .lb-card.top-3 .lb-pos {
-      background: rgba(194, 120, 78, 0.18);
-      color: #fdba74;
-      border-color: rgba(194, 120, 78, 0.42);
-    }
-
     .lb-name {
-      font-family: "Cinzel", serif;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-ivory);
       line-height: 1.25;
     }
 
     .lb-count {
       font-family: "Cinzel", serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--gold-bright);
-      background: rgba(12, 10, 9, 0.75);
-      border: 1px solid rgba(201, 162, 75, 0.28);
-      padding: 4px 9px;
-      border-radius: 3px;
       white-space: nowrap;
       flex-shrink: 0;
-    }
-
-    .lb-bar-track {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .lb-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--crimson-bright) 0%, var(--gold-bright) 100%);
-      transition: width 0.35s ease;
     }
 
     .controls {
@@ -517,56 +484,60 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="plaque">
-      <div class="top-bar">
-        <div class="top-left">
-          <div class="eyebrow">S · P · Q · R &nbsp;//&nbsp; IMPERIAL CENSUS</div>
-          <h1>Legion &amp; Paramilitary Roster Audit</h1>
-          <p class="subtitle" id="updated">Consulting the imperial archives...</p>
-          <div class="top-actions">
-            <button type="button" class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
-            <button type="button" class="action-btn" id="copyFlaggedBtn" onclick="copyFlagged()">Copy Flagged</button>
-            <button type="button" class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
+  <div class="page-layout">
+    <div class="main-column">
+      <div class="plaque">
+        <div class="top-bar">
+          <div class="top-left">
+            <div class="eyebrow">S · P · Q · R &nbsp;//&nbsp; IMPERIAL CENSUS</div>
+            <h1>Legion &amp; Paramilitary Roster Audit</h1>
+            <p class="subtitle" id="updated">Consulting the imperial archives...</p>
+            <div class="top-actions">
+              <button type="button" class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
+              <button type="button" class="action-btn" id="copyFlaggedBtn" onclick="copyFlagged()">Copy Flagged</button>
+              <button type="button" class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
+            </div>
+          </div>
+          <div class="top-right-corner" id="cornerActionSlot">
+            <button type="button" class="action-btn leaderboard-corner active-panel" id="toggleLeaderboardBtn" onclick="toggleLeaderboard()">Leaderboard</button>
           </div>
         </div>
-        <div class="top-right-corner" id="cornerActionSlot">
-          <button type="button" class="action-btn leaderboard-corner active-panel" id="toggleLeaderboardBtn" onclick="toggleLeaderboard()">Leaderboard</button>
-        </div>
+
+        <div class="section-label">Select Your Legion or Paramilitary Unit</div>
+        <div class="legion-buttons" id="buttonBar"></div>
       </div>
 
-      <div class="section-label">Select Your Legion or Paramilitary Unit</div>
-      <div class="legion-buttons" id="buttonBar"></div>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or unit..." oninput="render()" />
+        <button type="button" class="action-btn" id="toggleMembersBtn" onclick="toggleAllMembers()">Show All Members</button>
+        <div id="countBadge" class="badge">0 Flagged</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="thead">
+            <tr>
+              <th>Legionnaire</th>
+              <th id="colYourRank">Unit Rank</th>
+              <th>Found In (Restricted Unit)</th>
+              <th>Foreign Rank</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="4" class="empty-cell">Loading census records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">✦ By faerxx ✦</div>
     </div>
 
-    <div class="plaque" id="leaderboardPlaque">
-      <div class="section-label">Unit Member Leaderboard (Most Members)</div>
-      <div class="leaderboard-list" id="leaderboardBar"></div>
-    </div>
-
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or unit..." oninput="render()" />
-      <button type="button" class="action-btn" id="toggleMembersBtn" onclick="toggleAllMembers()">Show All Members</button>
-      <div id="countBadge" class="badge">0 Flagged</div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead id="thead">
-          <tr>
-            <th>Legionnaire</th>
-            <th id="colYourRank">Unit Rank</th>
-            <th>Found In (Restricted Unit)</th>
-            <th>Foreign Rank</th>
-          </tr>
-        </thead>
-        <tbody id="tbody">
-          <tr><td colspan="4" class="empty-cell">Loading census records...</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="footer">✦ By faerxx ✦</div>
+    <aside class="side-column" id="leaderboardPlaque">
+      <div class="plaque">
+        <div class="section-label">Most Members</div>
+        <div class="leaderboard-list" id="leaderboardBar"></div>
+      </div>
+    </aside>
   </div>
 
   <script>
@@ -821,30 +792,21 @@
         return (b.count - a.count) || a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
       });
 
-      const maxCount = Math.max(1, ...entries.map(e => e.count || 0));
-
       lb.innerHTML = entries.map((item, idx) => {
         const isActive = item.gid === selectedGroupId;
-        const medalClass = idx === 0 ? " top-1" : idx === 1 ? " top-2" : idx === 2 ? " top-3" : "";
-        const countText = item.count === null ? "Pending" : `${item.count} Members`;
-        const pct = item.count === null ? 0 : Math.max(8, Math.round((item.count / maxCount) * 100));
+        const countText = item.count === null ? "Pending" : `${item.count}`;
         const iconHtml = groupIcons[item.gid]
           ? `<img class="lb-icon" src="${groupIcons[item.gid]}" alt="" />`
           : "";
 
         return `
-          <div class="lb-card${medalClass}${isActive ? " active-unit" : ""}" onclick="selectUnit('${item.gid}')">
-            <div class="lb-row-top">
-              <div class="lb-left">
-                <span class="lb-pos">#${idx + 1}</span>
-                ${iconHtml}
-                <span class="lb-name">${item.name}</span>
-              </div>
-              <span class="lb-count">${countText}</span>
+          <div class="lb-card${isActive ? " active-unit" : ""}" onclick="selectUnit('${item.gid}')">
+            <div class="lb-left">
+              <span class="lb-pos">#${idx + 1}</span>
+              ${iconHtml}
+              <span class="lb-name">${item.name}</span>
             </div>
-            <div class="lb-bar-track">
-              <div class="lb-bar-fill" style="width: ${pct}%;"></div>
-            </div>
+            <span class="lb-count">${countText}</span>
           </div>
         `;
       }).join("");
