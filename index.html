@@ -149,6 +149,12 @@
       box-shadow: 0 4px 18px rgba(199, 41, 41, 0.6);
     }
 
+    .action-btn.toggled {
+      background: #2c2419;
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
     .section-label {
       font-family: "Cinzel", serif;
       font-size: 0.78rem;
@@ -165,7 +171,6 @@
       gap: 10px;
     }
 
-    /* Unselected state: uniform dark stone/obsidian */
     .legion-btn {
       font-family: "Cinzel", serif;
       background: #1d1916;
@@ -190,7 +195,6 @@
       transform: translateY(-1px);
     }
 
-    /* Selected state: reveals each unit's actual color */
     .legion-btn.active {
       background: var(--unit-bg, #18181b);
       color: var(--unit-text, #ffffff);
@@ -210,23 +214,9 @@
       flex-shrink: 0;
     }
 
-    .restricted-note {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(201, 162, 75, 0.18);
-      font-size: 0.86rem;
-      color: var(--text-stone);
-      line-height: 1.5;
-    }
-
-    .restricted-note strong {
-      color: var(--gold-bright);
-      font-weight: 600;
-    }
-
     .controls {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 16px;
       align-items: center;
@@ -240,7 +230,7 @@
       border-radius: 4px;
       font-size: 0.9rem;
       flex: 1;
-      min-width: 240px;
+      min-width: 220px;
       outline: none;
       transition: border-color 0.15s;
     }
@@ -269,6 +259,12 @@
       background: rgba(76, 166, 107, 0.15);
       border-color: rgba(76, 166, 107, 0.4);
       color: var(--green-laurel);
+    }
+
+    .badge.neutral {
+      background: rgba(201, 162, 75, 0.14);
+      border-color: var(--gold-dim);
+      color: var(--gold-bright);
     }
 
     .table-wrap {
@@ -371,17 +367,17 @@
 
       <div class="section-label">Select Your Legion or Paramilitary Unit</div>
       <div class="legion-buttons" id="buttonBar"></div>
-      <div class="restricted-note" id="restrictedInfo"></div>
     </div>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or restricted unit..." oninput="render()" />
+      <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or unit..." oninput="render()" />
+      <button class="action-btn" id="toggleMembersBtn" onclick="toggleAllMembers()">Show All Members</button>
       <div id="countBadge" class="badge">0 Flagged</div>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead>
+        <thead id="thead">
           <tr>
             <th>Legionnaire</th>
             <th id="colYourRank">Unit Rank</th>
@@ -418,7 +414,6 @@
     }
 
     const UNIT_THEMES = {
-      // Black - The Second Augustan Legion
       "35257285": {
         bg: "#0b0b0d",
         text: "#ffffff",
@@ -426,7 +421,6 @@
         border: "#71717a",
         glow: "rgba(228, 193, 112, 0.55)"
       },
-      // Blue - Twelfth Thunderbolt Legion
       "4762260": {
         bg: "#143b7a",
         text: "#ffffff",
@@ -434,7 +428,6 @@
         border: "#3b82f6",
         glow: "rgba(59, 130, 246, 0.65)"
       },
-      // Black - Twenty-First Predator Legion
       "4762265": {
         bg: "#0b0b0d",
         text: "#ffffff",
@@ -442,7 +435,6 @@
         border: "#71717a",
         glow: "rgba(228, 193, 112, 0.55)"
       },
-      // Red - Tenth Mounted Legion
       "15168048": {
         bg: "#8b1a1a",
         text: "#ffffff",
@@ -450,7 +442,6 @@
         border: "#ef4444",
         glow: "rgba(239, 68, 68, 0.65)"
       },
-      // Purple / Dark Violet - Praetorian Guard
       "4762273": {
         bg: "#4c1d75",
         text: "#ffffff",
@@ -458,7 +449,6 @@
         border: "#a855f7",
         glow: "rgba(168, 85, 247, 0.65)"
       },
-      // Red - Urban Cohorts
       "4762276": {
         bg: "#8b1a1a",
         text: "#ffffff",
@@ -466,7 +456,6 @@
         border: "#ef4444",
         glow: "rgba(239, 68, 68, 0.65)"
       },
-      // White - Lictors Guild
       "7497516": {
         bg: "#f4f1ea",
         text: "#121110",
@@ -502,6 +491,7 @@
     let groups = { ...DEFAULT_GROUPS };
     let selectedGroupId = "35257285";
     let currentFiltered = [];
+    let showingAllMembers = false;
 
     function isExemptRole(roleName) {
       const r = roleName.toLowerCase().trim();
@@ -568,6 +558,7 @@
         const data = await res.json();
         for (const e of data.data || []) {
           members.set(e.user.userId, {
+            userId: e.user.userId,
             username: e.user.username,
             role: e.role.name
           });
@@ -661,28 +652,98 @@
         span.textContent = name;
         btn.appendChild(span);
 
-        btn.onclick = () => {
+        btn.onclick = async () => {
           selectedGroupId = gid;
           buildButtons();
+          if (showingAllMembers && !cachedRosters[selectedGroupId]) {
+            await ensureRosterLoaded();
+          }
           render();
         };
         bar.appendChild(btn);
       });
     }
 
+    async function ensureRosterLoaded() {
+      if (cachedRosters[selectedGroupId]) return;
+      const toggleBtn = document.getElementById("toggleMembersBtn");
+      const tbody = document.getElementById("tbody");
+      toggleBtn.disabled = true;
+      toggleBtn.textContent = "Loading...";
+      tbody.innerHTML = `<tr><td colspan="2" class="empty-cell">Fetching ${getUnitName(selectedGroupId)} roster...</td></tr>`;
+      try {
+        await fetchGroupLive(selectedGroupId);
+      } finally {
+        toggleBtn.disabled = false;
+        toggleBtn.textContent = showingAllMembers ? "Show Flagged Only" : "Show All Members";
+      }
+    }
+
+    async function toggleAllMembers() {
+      showingAllMembers = !showingAllMembers;
+      const toggleBtn = document.getElementById("toggleMembersBtn");
+      toggleBtn.classList.toggle("toggled", showingAllMembers);
+      toggleBtn.textContent = showingAllMembers ? "Show Flagged Only" : "Show All Members";
+
+      if (showingAllMembers && !cachedRosters[selectedGroupId]) {
+        await ensureRosterLoaded();
+      }
+      render();
+    }
+
     function render() {
       const myGroupName = groups[selectedGroupId] || "Your Unit";
-      const otherNames = Object.entries(groups)
-        .filter(([gid]) => gid !== selectedGroupId)
-        .map(([, name]) => name);
-
-      document.getElementById("restrictedInfo").innerHTML =
-        `Auditing <strong>${myGroupName}</strong> against restricted units: <strong>${otherNames.join(" • ")}</strong>`;
-      document.getElementById("colYourRank").textContent = `${myGroupName} Rank`;
-
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const thead = document.getElementById("thead");
       const tbody = document.getElementById("tbody");
       const badge = document.getElementById("countBadge");
+
+      if (showingAllMembers) {
+        thead.innerHTML = `
+          <tr>
+            <th>Legionnaire</th>
+            <th>${myGroupName} Rank</th>
+          </tr>
+        `;
+
+        const roster = cachedRosters[selectedGroupId];
+        if (!roster) {
+          badge.textContent = "0 Members";
+          badge.className = "badge neutral";
+          tbody.innerHTML = `<tr><td colspan="2" class="empty-cell">Loading members...</td></tr>`;
+          return;
+        }
+
+        const membersList = Array.from(roster.values()).filter(m =>
+          m.username.toLowerCase().includes(query) ||
+          m.role.toLowerCase().includes(query)
+        );
+
+        badge.textContent = `${membersList.length} Members`;
+        badge.className = "badge neutral";
+
+        if (!membersList.length) {
+          tbody.innerHTML = `<tr><td colspan="2" class="empty-cell">No members match your search.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = membersList.map(m => `
+          <tr>
+            <td><a class="user-link" href="https://www.roblox.com/users/${m.userId}/profile" target="_blank" rel="noopener">${m.username}</a></td>
+            <td><span class="rank-pill">${m.role}</span></td>
+          </tr>
+        `).join("");
+        return;
+      }
+
+      thead.innerHTML = `
+        <tr>
+          <th>Legionnaire</th>
+          <th>${myGroupName} Rank</th>
+          <th>Found In (Restricted Unit)</th>
+          <th>Foreign Rank</th>
+        </tr>
+      `;
 
       currentFiltered = allRows.filter(r => {
         if (String(r.primaryGroupId) !== selectedGroupId) return false;
