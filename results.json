@@ -1,0 +1,45 @@
+{
+  "updated": "2026-12-04 06:17 UTC",
+  "overlaps": [
+    {
+      "userId": 402083178,
+      "username": "Virtual_Lego",
+      "yourRole": "Tiro",
+      "groupId": 7497516,
+      "groupName": "Li-t-rs-Guild",
+      "rivalRole": "Tiro"
+    },
+    {
+      "userId": 44751532,
+      "username": "Savrcy",
+      "yourRole": "Optio",
+      "groupId": 7497516,
+      "groupName": "Li-t-rs-Guild",
+      "rivalRole": "Auxilia"
+    },
+    {
+      "userId": 948823056,
+      "username": "insuIyn",
+      "yourRole": "Speculatore",
+      "groupId": 7497516,
+      "groupName": "Li-t-rs-Guild",
+      "rivalRole": "Tiro"
+    },
+    {
+      "userId": 96416105,
+      "username": "steliossouls",
+      "yourRole": "Speculatore",
+      "groupId": 4762273,
+      "groupName": "Praetorian Guard",
+      "rivalRole": "Exploratore"
+    },
+    {
+      "userId": 246605362,
+      "username": "XFAS03",
+      "yourRole": "Tiro",
+      "groupId": 4762276,
+      "groupName": "Urban Cohorts",
+      "rivalRole": "Member"
+    }
+  ]
+}
