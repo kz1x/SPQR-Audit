@@ -1,0 +1,74 @@
+name: Scan Legion
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'EOF'
+          import urllib.request, json, time
+          from datetime import datetime, timezone
+
+          YOUR_GROUP = 35257285
+          FORBIDDEN = {
+              7497516: "Li-t-rs-Guild",
+              4762273: "Praetorian Guard",
+              4762276: "Urban Cohorts",
+              15168048: "Tenth Mounted Legion",
+              4762260: "Twelfth Thunderbolt Legion",
+              4762265: "Twenty-First Predator Legion"
+          }
+          EXEMPT_RANKS = ("praetor", "consul", "consilium princi", "magister equitem", "caesar", "rome")
+          EXEMPT_USERS = {"romanofficialtec", "zrastos", "forstaken237"}
+
+          def get_members(gid):
+              members, cursor = {}, ""
+              while True:
+                  url = f"https://groups.roblox.com/v1/groups/{gid}/users?limit=100&sortOrder=Asc"
+                  if cursor: url += f"&cursor={cursor}"
+                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req) as res:
+                      data = json.loads(res.read().decode())
+                  for e in data.get("data", []):
+                      members[e["user"]["userId"]] = {"username": e["user"]["username"], "role": e["role"]["name"]}
+                  cursor = data.get("nextPageCursor")
+                  if not cursor: break
+                  time.sleep(0.2)
+              return members
+
+          yours = get_members(YOUR_GROUP)
+          overlaps = []
+          for gid, gname in FORBIDDEN.items():
+              rival = get_members(gid)
+              for uid, info in yours.items():
+                  if info["username"].lower() in EXEMPT_USERS: continue
+                  if info["role"].lower().startswith(EXEMPT_RANKS): continue
+                  if uid in rival:
+                      overlaps.append({
+                          "userId": uid,
+                          "username": info["username"],
+                          "yourRole": info["role"],
+                          "groupId": gid,
+                          "groupName": gname,
+                          "rivalRole": rival[uid]["role"]
+                      })
+
+          out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "overlaps": overlaps}
+          with open("results.json", "w") as f:
+              json.dump(out, f, indent=2)
+          EOF
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add results.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update scan" && git push)
