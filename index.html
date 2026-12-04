@@ -43,7 +43,6 @@
       max-width: 1040px;
     }
 
-    /* Imperial Plaque Card */
     .plaque {
       background: linear-gradient(180deg, var(--bg-marble-elevated) 0%, var(--bg-marble) 100%);
       border: 1px solid var(--gold-dim);
@@ -202,7 +201,6 @@
       font-weight: 600;
     }
 
-    /* Search & Status Bar */
     .controls {
       display: flex;
       gap: 12px;
@@ -250,7 +248,6 @@
       color: var(--green-laurel);
     }
 
-    /* Roster Table */
     .table-wrap {
       background: var(--bg-marble);
       border: 1px solid var(--gold-dim);
@@ -332,7 +329,7 @@
           <p class="subtitle" id="updated">Consulting the imperial archives...</p>
         </div>
         <div class="top-actions">
-          <button class="action-btn primary" id="refreshBtn" onclick="loadData(true)">Rescan / Reload</button>
+          <button class="action-btn primary" id="refreshBtn" onclick="loadData(true)">Reload Data</button>
           <a class="action-btn" href="https://github.com/kz1x/dj-s-poaching-tool/actions/workflows/scan.yml" target="_blank" rel="noopener">Run Live Scan</a>
           <button class="action-btn" id="copyBtn" onclick="copyList()">Copy Roster</button>
         </div>
@@ -390,12 +387,12 @@
           render();
           if (manual) {
             btn.textContent = "Updated!";
-            setTimeout(() => (btn.textContent = "Rescan / Reload"), 1200);
+            setTimeout(() => (btn.textContent = "Reload Data"), 1200);
           }
         })
         .catch(() => {
           document.getElementById("updated").textContent = "Awaiting initial census scan...";
-          if (manual) btn.textContent = "Rescan / Reload";
+          if (manual) btn.textContent = "Reload Data";
         });
     }
 
