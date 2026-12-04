@@ -1,94 +1,448 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPQR - Legion & Paramilitary Audit</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg-obsidian:#0c0a09;--bg-marble:#151210;--bg-marble-elevated:#1c1815;--gold:#c9a24b;--gold-bright:#e4c170;--gold-dim:rgba(201,162,75,.28);--crimson:#8e1c1c;--crimson-bright:#b32424;--text-ivory:#f2ece1;--text-stone:#9f9587;--green-laurel:#4ca66b}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background-color:var(--bg-obsidian);background-image:radial-gradient(circle at 50% 0%,rgba(142,28,28,.18),transparent 55%),radial-gradient(circle at 50% 100%,rgba(201,162,75,.08),transparent 50%);color:var(--text-ivory);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;padding:28px 20px;display:flex;justify-content:center}
-    .container{width:100%;max-width:1040px}.plaque{background:linear-gradient(180deg,var(--bg-marble-elevated) 0%,var(--bg-marble) 100%);border:1px solid var(--gold-dim);box-shadow:0 0 0 1px rgba(0,0,0,.8),inset 0 0 0 1px rgba(201,162,75,.1),0 18px 40px rgba(0,0,0,.65);border-radius:6px;padding:24px 26px;margin-bottom:18px;position:relative}
-    .plaque::before,.plaque::after{content:"✦";position:absolute;color:var(--gold);font-size:.7rem;opacity:.65}.plaque::before{top:8px;left:10px}.plaque::after{top:8px;right:10px}
-    .top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--gold-dim);margin-bottom:18px}
-    .eyebrow{font-family:"Cinzel",serif;font-size:.75rem;letter-spacing:.25em;color:var(--gold);font-weight:700;margin-bottom:4px}
-    h1{margin:0 0 6px 0;font-family:"Cinzel",serif;font-size:1.55rem;font-weight:800;letter-spacing:.04em;color:var(--text-ivory);text-shadow:0 2px 10px rgba(0,0,0,.6)}
-    .subtitle{margin:0;color:var(--text-stone);font-size:.88rem}.top-actions{display:flex;gap:10px;flex-wrap:wrap}
-    .action-btn{font-family:"Cinzel",serif;font-size:.8rem;font-weight:700;letter-spacing:.06em;background:#211d1a;color:var(--text-ivory);border:1px solid var(--gold-dim);padding:10px 16px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:all .18s ease}
-    .action-btn:hover:not(:disabled){background:#2b2520;border-color:var(--gold);color:var(--gold-bright)}.action-btn:disabled{opacity:.55;cursor:not-allowed}
-    .action-btn.primary{background:linear-gradient(180deg,var(--crimson-bright) 0%,var(--crimson) 100%);border-color:var(--gold);color:#fff;box-shadow:0 4px 14px rgba(142,28,28,.45)}
-    .action-btn.primary:hover:not(:disabled){background:linear-gradient(180deg,#c72929 0%,#9c1f1f 100%);box-shadow:0 4px 18px rgba(199,41,41,.6)}
-    .action-btn.toggled{background:#2c2419;border-color:var(--gold-bright);color:var(--gold-bright)}
-    .section-label{font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
-    .legion-buttons{display:flex;flex-wrap:wrap;gap:10px}
-    .legion-btn{font-family:"Cinzel",serif;background:#1d1916;color:var(--text-ivory);border:1.5px solid rgba(201,162,75,.24);padding:9px 14px;border-radius:4px;font-weight:700;font-size:.82rem;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-shadow:0 1px 2px rgba(0,0,0,.8);transition:all .18s ease}
-    .legion-btn:hover{background:#27221d;border-color:var(--gold);transform:translateY(-1px)}
-    .legion-btn.active{background:var(--unit-bg,#18181b);color:var(--unit-text,#fff);border-color:var(--unit-border,var(--gold-bright));text-shadow:var(--unit-shadow,0 1px 3px rgba(0,0,0,.85));box-shadow:0 0 18px var(--unit-glow,rgba(201,162,75,.5)),inset 0 0 0 1px rgba(255,255,255,.2);transform:translateY(-1px)}
-    .legion-icon{width:20px;height:20px;border-radius:3px;object-fit:cover;border:1px solid rgba(128,128,128,.45);background:rgba(0,0,0,.3);flex-shrink:0}
-    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-    input{background:var(--bg-marble);border:1px solid var(--gold-dim);color:var(--text-ivory);padding:11px 16px;border-radius:4px;font-size:.9rem;flex:1;min-width:220px;outline:none;transition:border-color .15s}
-    input:focus{border-color:var(--gold)}input::placeholder{color:var(--text-stone)}
-    .badge{font-family:"Cinzel",serif;background:rgba(142,28,28,.25);border:1px solid rgba(224,72,72,.45);padding:10px 16px;border-radius:4px;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:#ff8585}
-    .badge.clean{background:rgba(76,166,107,.15);border-color:rgba(76,166,107,.4);color:var(--green-laurel)}
-    .badge.neutral{background:rgba(201,162,75,.14);border-color:var(--gold-dim);color:var(--gold-bright)}
-    .table-wrap{background:var(--bg-marble);border:1px solid var(--gold-dim);border-radius:6px;overflow-x:auto;box-shadow:0 14px 34px rgba(0,0,0,.55)}
-    table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
-    th{font-family:"Cinzel",serif;background:#1b1714;color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px;border-bottom:1px solid var(--gold-dim)}
-    td{padding:13px 18px;border-bottom:1px solid rgba(201,162,75,.12);color:var(--text-ivory)}tr:last-child td{border-bottom:none}tr:hover td{background:rgba(201,162,75,.05)}
-    a.user-link{color:var(--gold-bright);text-decoration:none;font-weight:600;transition:color .15s}a.user-link:hover{color:#fff;text-decoration:underline}
-    .rank-pill{display:inline-block;background:rgba(255,255,255,.05);border:1px solid rgba(201,162,75,.2);padding:3px 9px;border-radius:3px;font-size:.84rem;color:#dfd6c7}
-    .empty-cell{text-align:center;padding:32px 16px;color:var(--text-stone);font-style:italic}
-    .footer{margin-top:24px;text-align:center;font-family:"Cinzel",serif;font-size:.82rem;font-weight:700;letter-spacing:.18em;color:var(--gold);opacity:.85}
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="plaque">
-      <div class="top-bar">
-        <div>
-          <div class="eyebrow">S · P · Q · R &nbsp;//&nbsp; IMPERIAL CENSUS</div>
-          <h1>Legion &amp; Paramilitary Roster Audit</h1>
-          <p class="subtitle" id="updated">Consulting the imperial archives...</p>
-        </div>
-        <div class="top-actions">
-          <button class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
-          <button class="action-btn" id="copyFlaggedBtn" onclick="copyFlagged()">Copy Flagged</button>
-          <button class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
-        </div>
-      </div>
-      <div class="section-label">Select Your Legion or Paramilitary Unit</div>
-      <div class="legion-buttons" id="buttonBar"></div>
-    </div>
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or unit..." oninput="render()" />
-      <button class="action-btn" id="toggleMembersBtn" onclick="toggleAllMembers()">Show All Members</button>
-      <div id="countBadge" class="badge">0 Flagged</div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead id="thead"><tr><th>Legionnaire</th><th id="colYourRank">Unit Rank</th><th>Found In (Restricted Unit)</th><th>Foreign Rank</th></tr></thead>
-        <tbody id="tbody"><tr><td colspan="4" class="empty-cell">Loading census records...</td></tr></tbody>
-      </table>
-    </div>
-    <div class="footer">✦ By faerxx ✦</div>
-  </div>
-  <script>
-    const _0x1a={"35257285":"The Second Augustan Legion","7497516":"Lictors Guild","4762273":"Praetorian Guard","4762276":"Urban Cohorts","15168048":"Tenth Mounted Legion","4762260":"Twelfth Thunderbolt Legion","4762265":"Twenty-First Predator Legion"},_0x1b={"7497516":"Lictors Guild"},_0x1c=(g,f)=>_0x1b[String(g)]||f||_0x1a[String(g)]||"Unknown Unit",_0x1d={"35257285":{bg:"#0b0b0d",text:"#ffffff",shadow:"0 1px 3px rgba(0, 0, 0, 0.95)",border:"#71717a",glow:"rgba(228, 193, 112, 0.55)"},"4762260":{bg:"#143b7a",text:"#ffffff",shadow:"0 1px 3px rgba(0, 0, 0, 0.85)",border:"#3b82f6",glow:"rgba(59, 130, 246, 0.65)"},"4762265":{bg:"#0b0b0d",text:"#ffffff",shadow:"0 1px 3px rgba(0, 0, 0, 0.95)",border:"#71717a",glow:"rgba(228, 193, 112, 0.55)"},"15168048":{bg:"#8b1a1a",text:"#ffffff",shadow:"0 1px 3px rgba(0, 0, 0, 0.85)",border:"#ef4444",glow:"rgba(239, 68, 68, 0.65)"},"4762273":{bg:"#4c1d75",text:"#ffffff",shadow:"0 1px 3px rgba(0, 0, 0, 0.85)",border:"#a855f7",glow:"rgba(168, 85, 247, 0.65)"},"4762276":{bg:"#8b1a1a",text:"#ffffff",shadow:"0 1px 3px rgba(0, 0, 0, 0.85)",border:"#ef4444",glow:"rgba(239, 68, 68, 0.65)"},"7497516":{bg:"#f4f1ea",text:"#121110",shadow:"none",border:"#ffffff",glow:"rgba(255, 255, 255, 0.7)"}},_0x1e=["praetor","consul","consilium princi","princeps consiliarorum","magister equitem","caesar","imperator","emperor of rome","rome"],_0x1f=new Set(["romanofficialtec","zrastos","valorzrastos","forstaken237","syphertec"]);
-    let _0x2a=[],_0x2b={},_0x2c={},_0x2d={..._0x1a},_0x2e="35257285",_0x2f=[],_0x30=!1;
-    const _0x31=r=>_0x1e.some(p=>r.toLowerCase().trim().startsWith(p));
-    async function _0x32(){const i=Object.keys(_0x2d).join(",");try{const r=await fetch(`https://thumbnails.roproxy.com/v1/groups/icons?groupIds=${i}&size=150x150&format=Png&isCircular=false`);if(!r.ok)return;const j=await r.json();for(const x of j.data||[])if(x.imageUrl)_0x2c[String(x.targetId)]=x.imageUrl;buildButtons()}catch{}}
-    function _0x33(){fetch("results.json?t="+Date.now()).then(r=>r.json()).then(d=>{const l=d.groups||{..._0x1a};_0x2d={};Object.entries(l).forEach(([g,n])=>{_0x2d[g]=_0x1c(g,n)});_0x2a=(d.overlaps||[]).map(r=>({...r,primaryGroupName:_0x1c(r.primaryGroupId,r.primaryGroupName),otherGroupName:_0x1c(r.otherGroupId,r.otherGroupName)}));document.getElementById("updated").textContent=`Last archive update: ${d.updated} • Click "Run Live Scan" for real-time check`;if(!_0x2d[_0x2e])_0x2e=Object.keys(_0x2d)[0];buildButtons();render();_0x32()}).catch(()=>{document.getElementById("updated").textContent='Click "Run Live Scan" to audit Roblox rosters live.';buildButtons();render();_0x32()})}
-    async function _0x34(g){const m=new Map;let c="";while(!0){let u=`https://groups.roproxy.com/v1/groups/${g}/users?limit=100&sortOrder=Asc`;if(c)u+=`&cursor=${encodeURIComponent(c)}`;const r=await fetch(u);if(429===r.status){await new Promise(t=>setTimeout(t,2500));continue}if(!r.ok)throw new Error(`HTTP ${r.status}`);const d=await r.json();for(const e of d.data||[])m.set(e.user.userId,{userId:e.user.userId,username:e.user.username,role:e.role.name});if(c=d.nextPageCursor,!c)break;await new Promise(t=>setTimeout(t,150))}return _0x2b[g]=m,m}
-    async function runLiveScan(){const b=document.getElementById("liveScanBtn"),s=document.getElementById("updated");b.disabled=!0,b.textContent="Scanning...";try{const e=Object.entries(_0x2d),r={};for(let i=0;i<e.length;i++){const[g,n]=e[i];s.textContent=`Live scan (${i+1}/${e.length}): Fetching ${n}...`,r[g]=await _0x34(g)}const f=[];for(const[pg,pn]of e)for(const[u,inf]of r[pg].entries()){if(_0x1f.has(inf.username.toLowerCase())||_0x31(inf.role))continue;for(const[og,on]of e){if(pg===og)continue;if(r[og].has(u)){const or=r[og].get(u).role;_0x31(or)||f.push({userId:u,username:inf.username,primaryGroupId:Number(pg),primaryGroupName:pn,primaryRole:inf.role,otherGroupId:Number(og),otherGroupName:on,otherRole:or})}}}_0x2a=f;const t=(new Date).toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"2-digit",minute:"2-digit"})+" PST";s.textContent=`Live scan complete at ${t} • All 7 units audited in real time`,render()}catch(err){s.textContent=`Live scan hit rate limit (${err.message}). Showing latest archive data.`}finally{b.disabled=!1,b.textContent="Run Live Scan"}}
-    function buildButtons(){const b=document.getElementById("buttonBar");b.innerHTML="",Object.entries(_0x2d).forEach(([g,n])=>{const btn=document.createElement("button");btn.className="legion-btn"+(g===_0x2e?" active":"");const t=_0x1d[g];if(t&&(btn.style.setProperty("--unit-bg",t.bg),btn.style.setProperty("--unit-text",t.text),btn.style.setProperty("--unit-shadow",t.shadow),btn.style.setProperty("--unit-border",t.border),btn.style.setProperty("--unit-glow",t.glow)),_0x2c[g]){const i=document.createElement("img");i.className="legion-icon",i.src=_0x2c[g],i.alt="",btn.appendChild(i)}const sp=document.createElement("span");sp.textContent=n,btn.appendChild(sp),btn.onclick=async()=>{_0x2e=g,buildButtons(),_0x30&&!_0x2b[_0x2e]&&await _0x35(),render()},b.appendChild(btn)})}
-    async function _0x35(){if(_0x2b[_0x2e])return;const b=document.getElementById("toggleMembersBtn"),t=document.getElementById("tbody");b.disabled=!0,b.textContent="Loading...",t.innerHTML=`<tr><td colspan="2" class="empty-cell">Fetching ${_0x1c(_0x2e)} roster...</td></tr>`;try{await _0x34(_0x2e)}finally{b.disabled=!1,b.textContent=_0x30?"Show Flagged Only":"Show All Members"}}
-    async function toggleAllMembers(){_0x30=!_0x30;const b=document.getElementById("toggleMembersBtn");b.classList.toggle("toggled",_0x30),b.textContent=_0x30?"Show Flagged Only":"Show All Members",_0x30&&!_0x2b[_0x2e]&&await _0x35(),render()}
-    function render(){const n=_0x2d[_0x2e]||"Your Unit",q=document.getElementById("searchInput").value.trim().toLowerCase(),th=document.getElementById("thead"),tb=document.getElementById("tbody"),bg=document.getElementById("countBadge");if(_0x30){th.innerHTML=`<tr><th>Legionnaire</th><th>${n} Rank</th></tr>`;const r=_0x2b[_0x2e];if(!r)return bg.textContent="0 Members",bg.className="badge neutral",void(tb.innerHTML='<tr><td colspan="2" class="empty-cell">Loading members...</td></tr>');const l=Array.from(r.values()).filter(m=>m.username.toLowerCase().includes(q)||m.role.toLowerCase().includes(q));return bg.textContent=`${l.length} Members`,bg.className="badge neutral",void(tb.innerHTML=l.length?l.map(m=>`<tr><td><a class="user-link" href="https://www.roblox.com/users/${m.userId}/profile" target="_blank" rel="noopener">${m.username}</a></td><td><span class="rank-pill">${m.role}</span></td></tr>`).join(""):'<tr><td colspan="2" class="empty-cell">No members match your search.</td></tr>')}th.innerHTML=`<tr><th>Legionnaire</th><th>${n} Rank</th><th>Found In (Restricted Unit)</th><th>Foreign Rank</th></tr>`,_0x2f=_0x2a.filter(r=>String(r.primaryGroupId)===_0x2e&&(r.username.toLowerCase().includes(q)||r.otherGroupName.toLowerCase().includes(q)||r.primaryRole.toLowerCase().includes(q)||r.otherRole.toLowerCase().includes(q))),bg.textContent=`${_0x2f.length} Flagged`,bg.className="badge "+(_0x2f.length===0?"clean":""),tb.innerHTML=_0x2f.length?_0x2f.map(r=>`<tr><td><a class="user-link" href="https://www.roblox.com/users/${r.userId}/profile" target="_blank" rel="noopener">${r.username}</a></td><td><span class="rank-pill">${r.primaryRole}</span></td><td><a class="user-link" href="https://www.roblox.com/communities/${r.otherGroupId}" target="_blank" rel="noopener">${r.otherGroupName}</a></td><td><span class="rank-pill">${r.otherRole}</span></td></tr>`).join(""):`<tr><td colspan="4" class="empty-cell">No dual-enlistment violations found for ${n}.</td></tr>`}
-    function copyFlagged(){const b=document.getElementById("copyFlaggedBtn");if(!_0x2f.length)return b.textContent="None Flagged",void setTimeout(()=>b.textContent="Copy Flagged",1500);const t=_0x2f.map(r=>`${r.username} | ${r.primaryGroupName}: ${r.primaryRole} | Restricted: ${r.otherGroupName} (${r.otherRole})`).join("\n");navigator.clipboard.writeText(t),b.textContent=`Copied (${_0x2f.length})!`,setTimeout(()=>b.textContent="Copy Flagged",1500)}
-    async function copyAllMembers(){const b=document.getElementById("copyAllBtn"),n=_0x2d[_0x2e]||"Unit";b.disabled=!0;try{let r=_0x2b[_0x2e];r||(b.textContent="Fetching Roster...",r=await _0x34(_0x2e));const l=Array.from(r.values()).map(m=>`${m.username} (${m.role})`),h=`=== ${n} Full Roster (${l.length} Members) ===\n`;await navigator.clipboard.writeText(h+l.join("\n")),b.textContent=`Copied (${l.length})!`,setTimeout(()=>b.textContent="Copy All Members",1800)}catch{b.textContent="Fetch Failed",setTimeout(()=>b.textContent="Copy All Members",1800)}finally{b.disabled=!1}}
-    _0x33();
+<script>
+    const DEFAULT_GROUPS = {
+      "35257285": "The Second Augustan Legion",
+      "7497516": "Lictors Guild",
+      "4762273": "Praetorian Guard",
+      "4762276": "Urban Cohorts",
+      "15168048": "Tenth Mounted Legion",
+      "4762260": "Twelfth Thunderbolt Legion",
+      "4762265": "Twenty-First Predator Legion"
+    };
+
+    const DISPLAY_NAMES = {
+      "7497516": "Lictors Guild"
+    };
+
+    function getUnitName(gid, fallback) {
+      return DISPLAY_NAMES[String(gid)] || fallback || DEFAULT_GROUPS[String(gid)] || "Unknown Unit";
+    }
+
+    const UNIT_THEMES = {
+      "35257285": {
+        bg: "#0b0b0d",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.95)",
+        border: "#71717a",
+        glow: "rgba(228, 193, 112, 0.55)"
+      },
+      "4762260": {
+        bg: "#143b7a",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#3b82f6",
+        glow: "rgba(59, 130, 246, 0.65)"
+      },
+      "4762265": {
+        bg: "#0b0b0d",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.95)",
+        border: "#71717a",
+        glow: "rgba(228, 193, 112, 0.55)"
+      },
+      "15168048": {
+        bg: "#8b1a1a",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#ef4444",
+        glow: "rgba(239, 68, 68, 0.65)"
+      },
+      "4762273": {
+        bg: "#4c1d75",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#a855f7",
+        glow: "rgba(168, 85, 247, 0.65)"
+      },
+      "4762276": {
+        bg: "#8b1a1a",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#ef4444",
+        glow: "rgba(239, 68, 68, 0.65)"
+      },
+      "7497516": {
+        bg: "#f4f1ea",
+        text: "#121110",
+        shadow: "none",
+        border: "#ffffff",
+        glow: "rgba(255, 255, 255, 0.7)"
+      }
+    };
+
+    const EXEMPT_RANKS = [
+      "praetor",
+      "consul",
+      "consilium princi",
+      "princeps consiliarorum",
+      "magister equitem",
+      "caesar",
+      "imperator",
+      "emperor of rome",
+      "rome"
+    ];
+
+    const EXEMPT_USERS = new Set([
+      "romanofficialtec",
+      "zrastos",
+      "valorzrastos",
+      "forstaken237",
+      "syphertec"
+    ]);
+
+    let allRows = [];
+    let cachedRosters = {};
+    let groupIcons = {};
+    let groups = { ...DEFAULT_GROUPS };
+    let selectedGroupId = "35257285";
+    let currentFiltered = [];
+    let showingAllMembers = false;
+    let lastUpdatedTimestamp = null;
+    let statusPrefix = "";
+    let statusSuffix = "";
+
+    function formatTimeAgo(ms) {
+      const totalSeconds = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+      if (totalSeconds < 60) {
+        return totalSeconds === 1 ? "1 second ago" : `${totalSeconds} seconds ago`;
+      }
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      if (totalMinutes < 60) {
+        return totalMinutes === 1 ? "1 minute ago" : `${totalMinutes} minutes ago`;
+      }
+      const totalHours = Math.floor(totalMinutes / 60);
+      if (totalHours < 24) {
+        return totalHours === 1 ? "1 hour ago" : `${totalHours} hours ago`;
+      }
+      const totalDays = Math.floor(totalHours / 24);
+      return totalDays === 1 ? "1 day ago" : `${totalDays} days ago`;
+    }
+
+    function refreshRelativeTime() {
+      if (!lastUpdatedTimestamp) return;
+      document.getElementById("updated").textContent =
+        `${statusPrefix}${formatTimeAgo(lastUpdatedTimestamp)}${statusSuffix}`;
+    }
+
+    setInterval(refreshRelativeTime, 1000);
+
+    function isExemptRole(roleName) {
+      const r = roleName.toLowerCase().trim();
+      return EXEMPT_RANKS.some(prefix => r.startsWith(prefix));
+    }
+
+    async function loadGroupIcons() {
+      const ids = Object.keys(groups).join(",");
+      try {
+        const res = await fetch(`https://thumbnails.roproxy.com/v1/groups/icons?groupIds=${ids}&size=150x150&format=Png&isCircular=false`);
+        if (!res.ok) return;
+        const json = await res.json();
+        for (const item of json.data || []) {
+          if (item.imageUrl) {
+            groupIcons[String(item.targetId)] = item.imageUrl;
+          }
+        }
+        buildButtons();
+      } catch {}
+    }
+
+    async function loadFallbackCache() {
+      try {
+        const res = await fetch("results.json?t=" + Date.now());
+        const data = await res.json();
+        allRows = (data.overlaps || []).map(r => ({
+          ...r,
+          primaryGroupName: getUnitName(r.primaryGroupId, r.primaryGroupName),
+          otherGroupName: getUnitName(r.otherGroupId, r.otherGroupName)
+        }));
+        const parsedTime = Date.parse(data.updated);
+        if (!isNaN(parsedTime)) {
+          lastUpdatedTimestamp = parsedTime;
+          statusPrefix = "Archive backup updated ";
+          statusSuffix = " • Rate limit hit during live scan";
+          refreshRelativeTime();
+        } else {
+          lastUpdatedTimestamp = null;
+          document.getElementById("updated").textContent = "Showing archive backup (rate limit hit)";
+        }
+        render();
+      } catch {}
+    }
+
+    async function fetchGroupLive(gid) {
+      const members = new Map();
+      let cursor = "";
+      while (true) {
+        let url = `https://groups.roproxy.com/v1/groups/${gid}/users?limit=100&sortOrder=Asc`;
+        if (cursor) url += `&cursor=${encodeURIComponent(cursor)}`;
+        const res = await fetch(url);
+        if (res.status === 429) {
+          await new Promise(r => setTimeout(r, 2500));
+          continue;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        for (const e of data.data || []) {
+          members.set(e.user.userId, {
+            userId: e.user.userId,
+            username: e.user.username,
+            role: e.role.name
+          });
+        }
+        cursor = data.nextPageCursor;
+        if (!cursor) break;
+        await new Promise(r => setTimeout(r, 150));
+      }
+      cachedRosters[gid] = members;
+      return members;
+    }
+
+    async function runLiveScan() {
+      const btn = document.getElementById("liveScanBtn");
+      const statusEl = document.getElementById("updated");
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      lastUpdatedTimestamp = null;
+
+      try {
+        const entries = Object.entries(groups);
+        const rosters = {};
+        for (let i = 0; i < entries.length; i++) {
+          const [gid, name] = entries[i];
+          statusEl.textContent = `Live scan (${i + 1}/${entries.length}): Fetching ${name}...`;
+          rosters[gid] = await fetchGroupLive(gid);
+        }
+
+        const freshOverlaps = [];
+        for (const [primaryGid, primaryName] of entries) {
+          for (const [uid, info] of rosters[primaryGid].entries()) {
+            if (EXEMPT_USERS.has(info.username.toLowerCase())) continue;
+            if (isExemptRole(info.role)) continue;
+
+            for (const [otherGid, otherName] of entries) {
+              if (primaryGid === otherGid) continue;
+              if (rosters[otherGid].has(uid)) {
+                const otherRole = rosters[otherGid].get(uid).role;
+                if (isExemptRole(otherRole)) continue;
+                freshOverlaps.push({
+                  userId: uid,
+                  username: info.username,
+                  primaryGroupId: Number(primaryGid),
+                  primaryGroupName: primaryName,
+                  primaryRole: info.role,
+                  otherGroupId: Number(otherGid),
+                  otherGroupName: otherName,
+                  otherRole
+                });
+              }
+            }
+          }
+        }
+
+        allRows = freshOverlaps;
+        lastUpdatedTimestamp = Date.now();
+        statusPrefix = "Updated ";
+        statusSuffix = " • All 7 units audited in real time";
+        refreshRelativeTime();
+        render();
+      } catch (err) {
+        await loadFallbackCache();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Live Scan";
+      }
+    }
+
+    function buildButtons() {
+      const bar = document.getElementById("buttonBar");
+      bar.innerHTML = "";
+      Object.entries(groups).forEach(([gid, name]) => {
+        const btn = document.createElement("button");
+        btn.className = "legion-btn" + (gid === selectedGroupId ? " active" : "");
+
+        const theme = UNIT_THEMES[gid];
+        if (theme) {
+          btn.style.setProperty("--unit-bg", theme.bg);
+          btn.style.setProperty("--unit-text", theme.text);
+          btn.style.setProperty("--unit-shadow", theme.shadow);
+          btn.style.setProperty("--unit-border", theme.border);
+          btn.style.setProperty("--unit-glow", theme.glow);
+        }
+
+        if (groupIcons[gid]) {
+          const img = document.createElement("img");
+          img.className = "legion-icon";
+          img.src = groupIcons[gid];
+          img.alt = "";
+          btn.appendChild(img);
+        }
+
+        const span = document.createElement("span");
+        span.textContent = name;
+        btn.appendChild(span);
+
+        btn.onclick = async () => {
+          selectedGroupId = gid;
+          buildButtons();
+          if (showingAllMembers && !cachedRosters[selectedGroupId]) {
+            await ensureRosterLoaded();
+          }
+          render();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    async function ensureRosterLoaded() {
+      if (cachedRosters[selectedGroupId]) return;
+      const toggleBtn = document.getElementById("toggleMembersBtn");
+      const tbody = document.getElementById("tbody");
+      toggleBtn.disabled = true;
+      toggleBtn.textContent = "Loading...";
+      tbody.innerHTML = `<tr><td colspan="2" class="empty-cell">Fetching ${getUnitName(selectedGroupId)} roster...</td></tr>`;
+      try {
+        await fetchGroupLive(selectedGroupId);
+      } finally {
+        toggleBtn.disabled = false;
+        toggleBtn.textContent = showingAllMembers ? "Show Flagged Only" : "Show All Members";
+      }
+    }
+
+    async function toggleAllMembers() {
+      showingAllMembers = !showingAllMembers;
+      const toggleBtn = document.getElementById("toggleMembersBtn");
+      toggleBtn.classList.toggle("toggled", showingAllMembers);
+      toggleBtn.textContent = showingAllMembers ? "Show Flagged Only" : "Show All Members";
+
+      if (showingAllMembers && !cachedRosters[selectedGroupId]) {
+        await ensureRosterLoaded();
+      }
+      render();
+    }
+
+    function render() {
+      const myGroupName = groups[selectedGroupId] || "Your Unit";
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const thead = document.getElementById("thead");
+      const tbody = document.getElementById("tbody");
+      const badge = document.getElementById("countBadge");
+
+      if (showingAllMembers) {
+        thead.innerHTML = `
+          <tr>
+            <th>Legionnaire</th>
+            <th>${myGroupName} Rank</th>
+          </tr>
+        `;
+
+        const roster = cachedRosters[selectedGroupId];
+        if (!roster) {
+          badge.textContent = "0 Members";
+          badge.className = "badge neutral";
+          tbody.innerHTML = `<tr><td colspan="2" class="empty-cell">Loading members...</td></tr>`;
+          return;
+        }
+
+        const membersList = Array.from(roster.values()).filter(m =>
+          m.username.toLowerCase().includes(query) ||
+          m.role.toLowerCase().includes(query)
+        );
+
+        badge.textContent = `${membersList.length} Members`;
+        badge.className = "badge neutral";
+
+        if (!membersList.length) {
+          tbody.innerHTML = `<tr><td colspan="2" class="empty-cell">No members match your search.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = membersList.map(m => `
+          <tr>
+            <td><a class="user-link" href="https://www.roblox.com/users/${m.userId}/profile" target="_blank" rel="noopener">${m.username}</a></td>
+            <td><span class="rank-pill">${m.role}</span></td>
+          </tr>
+        `).join("");
+        return;
+      }
+
+      thead.innerHTML = `
+        <tr>
+          <th>Legionnaire</th>
+          <th>${myGroupName} Rank</th>
+          <th>Found In (Restricted Unit)</th>
+          <th>Foreign Rank</th>
+        </tr>
+      `;
+
+      currentFiltered = allRows.filter(r => {
+        if (String(r.primaryGroupId) !== selectedGroupId) return false;
+        return (
+          r.username.toLowerCase().includes(query) ||
+          r.otherGroupName.toLowerCase().includes(query) ||
+          r.primaryRole.toLowerCase().includes(query) ||
+          r.otherRole.toLowerCase().includes(query)
+        );
+      });
+
+      badge.textContent = `${currentFiltered.length} Flagged`;
+      badge.className = "badge " + (currentFiltered.length === 0 ? "clean" : "");
+
+      if (!currentFiltered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-cell">No dual-enlistment violations found for ${myGroupName}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = currentFiltered.map(r => `
+        <tr>
+          <td><a class="user-link" href="https://www.roblox.com/users/${r.userId}/profile" target="_blank" rel="noopener">${r.username}</a></td>
+          <td><span class="rank-pill">${r.primaryRole}</span></td>
+          <td><a class="user-link" href="https://www.roblox.com/communities/${r.otherGroupId}" target="_blank" rel="noopener">${r.otherGroupName}</a></td>
+          <td><span class="rank-pill">${r.otherRole}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function copyFlagged() {
+      const btn = document.getElementById("copyFlaggedBtn");
+      if (!currentFiltered.length) {
+        btn.textContent = "None Flagged";
+        setTimeout(() => (btn.textContent = "Copy Flagged"), 1500);
+        return;
+      }
+      const text = currentFiltered
+        .map(r => `${r.username} | ${r.primaryGroupName}: ${r.primaryRole} | Restricted: ${r.otherGroupName} (${r.otherRole})`)
+        .join("\n");
+      navigator.clipboard.writeText(text);
+      btn.textContent = `Copied (${currentFiltered.length})!`;
+      setTimeout(() => (btn.textContent = "Copy Flagged"), 1500);
+    }
+
+    async function copyAllMembers() {
+      const btn = document.getElementById("copyAllBtn");
+      const myGroupName = groups[selectedGroupId] || "Unit";
+      btn.disabled = true;
+
+      try {
+        let roster = cachedRosters[selectedGroupId];
+        if (!roster) {
+          btn.textContent = "Fetching Roster...";
+          roster = await fetchGroupLive(selectedGroupId);
+        }
+
+        const lines = Array.from(roster.values()).map(m => `${m.username} (${m.role})`);
+        const header = `=== ${myGroupName} Full Roster (${lines.length} Members) ===\n`;
+        await navigator.clipboard.writeText(header + lines.join("\n"));
+
+        btn.textContent = `Copied (${lines.length})!`;
+        setTimeout(() => (btn.textContent = "Copy All Members"), 1800);
+      } catch (err) {
+        btn.textContent = "Fetch Failed";
+        setTimeout(() => (btn.textContent = "Copy All Members"), 1800);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    buildButtons();
+    loadGroupIcons();
+    runLiveScan();
   </script>
-</body>
-</html>
