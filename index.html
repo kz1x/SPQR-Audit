@@ -496,6 +496,28 @@
     let statusPrefix = "";
     let statusSuffix = "";
 
+    function ensureUnitLinkButton() {
+      const controls = document.querySelector(".controls");
+      const toggleBtn = document.getElementById("toggleMembersBtn");
+      if (!controls || !toggleBtn) return null;
+
+      let linkBtn = document.getElementById("openRobloxBtn");
+      if (!linkBtn) {
+        linkBtn = document.createElement("a");
+        linkBtn.id = "openRobloxBtn";
+        linkBtn.className = "action-btn";
+        linkBtn.target = "_blank";
+        linkBtn.rel = "noopener";
+        toggleBtn.insertAdjacentElement("afterend", linkBtn);
+      }
+
+      const unitName = getUnitName(selectedGroupId);
+      linkBtn.href = `https://www.roblox.com/communities/${encodeURIComponent(selectedGroupId)}`;
+      linkBtn.textContent = `Open ${unitName} on Roblox`;
+      linkBtn.title = `Open ${unitName} on Roblox`;
+      return linkBtn;
+    }
+
     function formatTimeAgo(ms) {
       const totalSeconds = Math.max(0, Math.floor((Date.now() - ms) / 1000));
       if (totalSeconds < 60) {
@@ -686,6 +708,7 @@
         };
         bar.appendChild(btn);
       });
+      ensureUnitLinkButton();
     }
 
     async function ensureRosterLoaded() {
@@ -716,6 +739,7 @@
     }
 
     function render() {
+      ensureUnitLinkButton();
       const myGroupName = groups[selectedGroupId] || "Your Unit";
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const thead = document.getElementById("thead");
