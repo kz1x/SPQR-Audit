@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 01:34 AM PST",
+  "updated": "2026-12-04 01:40 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -51,16 +51,6 @@
       "otherRole": "Exploratore"
     },
     {
-      "userId": 948823056,
-      "username": "insuIyn",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Speculatore",
-      "otherGroupId": 7497516,
-      "otherGroupName": "Lictors Guild",
-      "otherRole": "Tiro"
-    },
-    {
       "userId": 402083178,
       "username": "Virtual_Lego",
       "primaryGroupId": 7497516,
@@ -69,16 +59,6 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Tiro"
-    },
-    {
-      "userId": 948823056,
-      "username": "insuIyn",
-      "primaryGroupId": 7497516,
-      "primaryGroupName": "Lictors Guild",
-      "primaryRole": "Tiro",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Speculatore"
     },
     {
       "userId": 44751532,
