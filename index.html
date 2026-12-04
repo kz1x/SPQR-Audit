@@ -11,6 +11,7 @@
     .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     h1 { margin: 0 0 4px 0; font-size: 1.35rem; }
     p { margin: 0; color: #8b93a7; font-size: 0.9rem; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #8b93a7; font-weight: 700; margin-bottom: 10px; }
     .legion-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
     .legion-btn {
@@ -31,8 +32,10 @@
 
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     input { background: #171a21; border: 1px solid #262b36; color: #e6e8ee; padding: 10px 14px; border-radius: 7px; font-size: 0.9rem; flex: 1; min-width: 220px; }
-    .copy-btn { background: #232834; color: #fff; border: 1px solid #323949; padding: 10px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .copy-btn:hover { background: #2e3545; }
+    .action-btn { background: #232834; color: #fff; border: 1px solid #323949; padding: 10px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; }
+    .action-btn:hover { background: #2e3545; }
+    .action-btn.primary { background: #c93b3b; border-color: #e04848; }
+    .action-btn.primary:hover { background: #e04848; }
     .badge { background: #232834; padding: 9px 14px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; color: #ff6b6b; }
     .badge.clean { color: #2ea043; }
 
@@ -42,8 +45,8 @@
     th { color: #8b93a7; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: rgba(255,255,255,0.02); }
-    a { color: #6ea8fe; text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
+    a.user-link { color: #6ea8fe; text-decoration: none; font-weight: 600; }
+    a.user-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -54,7 +57,11 @@
           <h1>Universal Legion &amp; Paramilitary Audit</h1>
           <p id="updated">Loading latest scan...</p>
         </div>
-        <button class="copy-btn" id="copyBtn" onclick="copyList()">Copy List</button>
+        <div class="top-actions">
+          <button class="action-btn primary" id="refreshBtn" onclick="loadData(true)">Rescan / Reload</button>
+          <a class="action-btn" href="https://github.com/kz1x/dj-s-poaching-tool/actions/workflows/scan.yml" target="_blank" rel="noopener">Run Live Scan</a>
+          <button class="action-btn" id="copyBtn" onclick="copyList()">Copy List</button>
+        </div>
       </div>
 
       <div class="label">Select Your Legion / Paramilitary:</div>
@@ -90,23 +97,33 @@
     let selectedGroupId = "35257285";
     let currentFiltered = [];
 
-    fetch("results.json?t=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        allRows = data.overlaps || [];
-        groups = data.groups || {};
-        document.getElementById("updated").textContent = `Last updated: ${data.updated}`;
+    function loadData(manual = false) {
+      const btn = document.getElementById("refreshBtn");
+      if (manual) btn.textContent = "Reloading...";
 
-        if (!groups[selectedGroupId]) {
-          selectedGroupId = Object.keys(groups)[0];
-        }
+      fetch("results.json?t=" + Date.now())
+        .then(r => r.json())
+        .then(data => {
+          allRows = data.overlaps || [];
+          groups = data.groups || {};
+          document.getElementById("updated").textContent = `Last updated: ${data.updated} (Auto-scans every hour)`;
 
-        buildButtons();
-        render();
-      })
-      .catch(() => {
-        document.getElementById("updated").textContent = "Waiting for scan to finish...";
-      });
+          if (!groups[selectedGroupId]) {
+            selectedGroupId = Object.keys(groups)[0];
+          }
+
+          buildButtons();
+          render();
+          if (manual) {
+            btn.textContent = "Updated!";
+            setTimeout(() => (btn.textContent = "Rescan / Reload"), 1200);
+          }
+        })
+        .catch(() => {
+          document.getElementById("updated").textContent = "Waiting for scan to finish...";
+          if (manual) btn.textContent = "Rescan / Reload";
+        });
+    }
 
     function buildButtons() {
       const bar = document.getElementById("buttonBar");
@@ -158,9 +175,9 @@
 
       tbody.innerHTML = currentFiltered.map(r => `
         <tr>
-          <td><a href="https://www.roblox.com/users/${r.userId}/profile" target="_blank" rel="noopener">${r.username}</a></td>
+          <td><a class="user-link" href="https://www.roblox.com/users/${r.userId}/profile" target="_blank" rel="noopener">${r.username}</a></td>
           <td>${r.primaryRole}</td>
-          <td><a href="https://www.roblox.com/communities/${r.otherGroupId}" target="_blank" rel="noopener">${r.otherGroupName}</a></td>
+          <td><a class="user-link" href="https://www.roblox.com/communities/${r.otherGroupId}" target="_blank" rel="noopener">${r.otherGroupName}</a></td>
           <td>${r.otherRole}</td>
         </tr>
       `).join("");
@@ -176,6 +193,8 @@
       btn.textContent = "Copied!";
       setTimeout(() => (btn.textContent = "Copy List"), 1500);
     }
+
+    loadData();
   </script>
 </body>
 </html>
