@@ -126,10 +126,15 @@
       transition: all 0.18s ease;
     }
 
-    .action-btn:hover {
+    .action-btn:hover:not(:disabled) {
       background: #2b2520;
       border-color: var(--gold);
       color: var(--gold-bright);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .action-btn.primary {
@@ -139,7 +144,7 @@
       box-shadow: 0 4px 14px rgba(142, 28, 28, 0.45);
     }
 
-    .action-btn.primary:hover {
+    .action-btn.primary:hover:not(:disabled) {
       background: linear-gradient(180deg, #c72929 0%, #9c1f1f 100%);
       box-shadow: 0 4px 18px rgba(199, 41, 41, 0.6);
     }
@@ -329,8 +334,7 @@
           <p class="subtitle" id="updated">Consulting the imperial archives...</p>
         </div>
         <div class="top-actions">
-          <button class="action-btn primary" id="refreshBtn" onclick="loadData(true)">Reload Data</button>
-          <a class="action-btn" href="https://github.com/kz1x/dj-s-poaching-tool/actions/workflows/scan.yml" target="_blank" rel="noopener">Run Live Scan</a>
+          <button class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
           <button class="action-btn" id="copyBtn" onclick="copyList()">Copy Roster</button>
         </div>
       </div>
@@ -363,37 +367,141 @@
   </div>
 
   <script>
+    const DEFAULT_GROUPS = {
+      "35257285": "The Second Augustan Legion",
+      "7497516": "Li-t-rs-Guild",
+      "4762273": "Praetorian Guard",
+      "4762276": "Urban Cohorts",
+      "15168048": "Tenth Mounted Legion",
+      "4762260": "Twelfth Thunderbolt Legion",
+      "4762265": "Twenty-First Predator Legion"
+    };
+
+    const EXEMPT_RANKS = [
+      "praetor",
+      "consul",
+      "consilium princi",
+      "princeps consiliarorum",
+      "magister equitem",
+      "caesar",
+      "imperator",
+      "emperor of rome",
+      "rome"
+    ];
+
+    const EXEMPT_USERS = new Set([
+      "romanofficialtec",
+      "zrastos",
+      "valorzrastos",
+      "forstaken237",
+      "syphertec"
+    ]);
+
     let allRows = [];
-    let groups = {};
+    let groups = { ...DEFAULT_GROUPS };
     let selectedGroupId = "35257285";
     let currentFiltered = [];
 
-    function loadData(manual = false) {
-      const btn = document.getElementById("refreshBtn");
-      if (manual) btn.textContent = "Reloading...";
+    function isExemptRole(roleName) {
+      const r = roleName.toLowerCase().trim();
+      return EXEMPT_RANKS.some(prefix => r.startsWith(prefix));
+    }
 
+    function loadCachedData() {
       fetch("results.json?t=" + Date.now())
         .then(r => r.json())
         .then(data => {
           allRows = data.overlaps || [];
-          groups = data.groups || {};
-          document.getElementById("updated").textContent = `Last updated: ${data.updated} • Auto-audits hourly`;
-
-          if (!groups[selectedGroupId]) {
-            selectedGroupId = Object.keys(groups)[0];
-          }
-
+          groups = data.groups || { ...DEFAULT_GROUPS };
+          document.getElementById("updated").textContent = `Last archive update: ${data.updated} • Click "Run Live Scan" for real-time check`;
+          if (!groups[selectedGroupId]) selectedGroupId = Object.keys(groups)[0];
           buildButtons();
           render();
-          if (manual) {
-            btn.textContent = "Updated!";
-            setTimeout(() => (btn.textContent = "Reload Data"), 1200);
-          }
         })
         .catch(() => {
-          document.getElementById("updated").textContent = "Awaiting initial census scan...";
-          if (manual) btn.textContent = "Reload Data";
+          document.getElementById("updated").textContent = "Click \"Run Live Scan\" to audit Roblox rosters live.";
+          buildButtons();
+          render();
         });
+    }
+
+    async function fetchGroupLive(gid) {
+      const members = new Map();
+      let cursor = "";
+      while (true) {
+        let url = `https://groups.roproxy.com/v1/groups/${gid}/users?limit=100&sortOrder=Asc`;
+        if (cursor) url += `&cursor=${encodeURIComponent(cursor)}`;
+        const res = await fetch(url);
+        if (res.status === 429) {
+          await new Promise(r => setTimeout(r, 2500));
+          continue;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        for (const e of data.data || []) {
+          members.set(e.user.userId, {
+            username: e.user.username,
+            role: e.role.name
+          });
+        }
+        cursor = data.nextPageCursor;
+        if (!cursor) break;
+        await new Promise(r => setTimeout(r, 150));
+      }
+      return members;
+    }
+
+    async function runLiveScan() {
+      const btn = document.getElementById("liveScanBtn");
+      const statusEl = document.getElementById("updated");
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+
+      try {
+        const entries = Object.entries(groups);
+        const rosters = {};
+        for (let i = 0; i < entries.length; i++) {
+          const [gid, name] = entries[i];
+          statusEl.textContent = `Live scan (${i + 1}/${entries.length}): Fetching ${name}...`;
+          rosters[gid] = await fetchGroupLive(gid);
+        }
+
+        const freshOverlaps = [];
+        for (const [primaryGid, primaryName] of entries) {
+          for (const [uid, info] of rosters[primaryGid].entries()) {
+            if (EXEMPT_USERS.has(info.username.toLowerCase())) continue;
+            if (isExemptRole(info.role)) continue;
+
+            for (const [otherGid, otherName] of entries) {
+              if (primaryGid === otherGid) continue;
+              if (rosters[otherGid].has(uid)) {
+                const otherRole = rosters[otherGid].get(uid).role;
+                if (isExemptRole(otherRole)) continue;
+                freshOverlaps.push({
+                  userId: uid,
+                  username: info.username,
+                  primaryGroupId: Number(primaryGid),
+                  primaryGroupName: primaryName,
+                  primaryRole: info.role,
+                  otherGroupId: Number(otherGid),
+                  otherGroupName: otherName,
+                  otherRole
+                });
+              }
+            }
+          }
+        }
+
+        allRows = freshOverlaps;
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = `Live scan complete at ${nowStr} • All 7 units audited in real time`;
+        render();
+      } catch (err) {
+        statusEl.textContent = `Live scan hit rate limit (${err.message}). Showing latest archive data.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Live Scan";
+      }
     }
 
     function buildButtons() {
@@ -465,7 +573,7 @@
       setTimeout(() => (btn.textContent = "Copy Roster"), 1500);
     }
 
-    loadData();
+    loadCachedData();
   </script>
 </body>
 </html>
