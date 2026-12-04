@@ -123,13 +123,19 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      transition: all 0.18s ease;
+      transform: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .action-btn:hover:not(:disabled) {
       background: #2b2520;
       border-color: var(--gold);
       color: var(--gold-bright);
+      transform: none;
+    }
+
+    .action-btn:active {
+      transform: none;
     }
 
     .action-btn:disabled {
@@ -359,9 +365,9 @@
           <p class="subtitle" id="updated">Consulting the imperial archives...</p>
         </div>
         <div class="top-actions">
-          <button class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
-          <button class="action-btn" id="copyFlaggedBtn" onclick="copyFlagged()">Copy Flagged</button>
-          <button class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
+          <button type="button" class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
+          <button type="button" class="action-btn" id="copyFlaggedBtn" onclick="copyFlagged()">Copy Flagged</button>
+          <button type="button" class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
         </div>
       </div>
 
@@ -371,7 +377,7 @@
 
     <div class="controls">
       <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or unit..." oninput="render()" />
-      <button class="action-btn" id="toggleMembersBtn" onclick="toggleAllMembers()">Show All Members</button>
+      <button type="button" class="action-btn" id="toggleMembersBtn" onclick="toggleAllMembers()">Show All Members</button>
       <div id="countBadge" class="badge">0 Flagged</div>
     </div>
 
@@ -477,7 +483,7 @@
       "rome"
     ];
 
-    const RANK_ORDER = [
+    const DEFAULT_RANK_ORDER = [
       "emperor of rome",
       "imperator",
       "caesar",
@@ -509,6 +515,77 @@
       "tiro"
     ];
 
+    const GROUP_RANK_ORDERS = {
+      "4762273": [
+        "rome",
+        "imperator",
+        "caesar",
+        "consilium principis",
+        "princeps consiliarorum",
+        "praefectus praetorio",
+        "praetor praetorii",
+        "tribuni",
+        "trecenarius",
+        "centurion",
+        "optio",
+        "signifer",
+        "tesserarius",
+        "duplicarius",
+        "evocati augusti",
+        "exploratore",
+        "sesquiplicarius",
+        "milites",
+        "auxilia",
+        "tiro"
+      ],
+      "4762276": [
+        "rome",
+        "imperator",
+        "caesar",
+        "consilium principis",
+        "consul",
+        "praetor",
+        "praefectus urbanus",
+        "praefectus casstrarum",
+        "praefectus castrorum",
+        "praefectus",
+        "tribunus laticlavius",
+        "tribunus angusticlavius",
+        "primus pilus",
+        "centurion",
+        "speculatore urbanus",
+        "aquilifer",
+        "signifer",
+        "duplicarius",
+        "sesquiplicarius",
+        "immunes",
+        "milites",
+        "probatus",
+        "discens",
+        "member"
+      ],
+      "7497516": [
+        "caesar",
+        "consilium principis",
+        "consul",
+        "praetor",
+        "praefectus lictoris",
+        "primus lictoris",
+        "secundus lictoris",
+        "primus pilus",
+        "decurion",
+        "aquilifer",
+        "tesserarius",
+        "signiferi",
+        "exploratore",
+        "evocati",
+        "sesquiplicarius",
+        "immunes",
+        "tiro",
+        "auxilia"
+      ]
+    };
+
     const EXEMPT_USERS = new Set([
       "romanofficialtec",
       "zrastos",
@@ -528,10 +605,15 @@
     let statusPrefix = "";
     let statusSuffix = "";
 
-    function getRankPriority(member) {
+    function getRankPriority(member, gid) {
       const roleLower = (member.role || "").toLowerCase().trim();
-      const idx = RANK_ORDER.findIndex(r => roleLower.startsWith(r));
-      return idx === -1 ? 999 : idx;
+      const customList = GROUP_RANK_ORDERS[String(gid)];
+      if (customList) {
+        const idx = customList.findIndex(r => roleLower.startsWith(r));
+        if (idx !== -1) return idx;
+      }
+      const fallbackIdx = DEFAULT_RANK_ORDER.findIndex(r => roleLower.startsWith(r));
+      return fallbackIdx === -1 ? 999 : 100 + fallbackIdx;
     }
 
     function ensureUnitLinkButton() {
@@ -714,6 +796,7 @@
       bar.innerHTML = "";
       Object.entries(groups).forEach(([gid, name]) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "legion-btn" + (gid === selectedGroupId ? " active" : "");
 
         const theme = UNIT_THEMES[gid];
@@ -807,7 +890,7 @@
             m.role.toLowerCase().includes(query)
           )
           .sort((a, b) =>
-            (getRankPriority(a) - getRankPriority(b)) ||
+            (getRankPriority(a, selectedGroupId) - getRankPriority(b, selectedGroupId)) ||
             ((b.rank || 0) - (a.rank || 0)) ||
             a.username.localeCompare(b.username, undefined, { sensitivity: "base" })
           );
