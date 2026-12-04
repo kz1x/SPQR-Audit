@@ -1,4 +1,4 @@
-name: Scan Legion
+name: Scan All Legions
 on:
   schedule:
     - cron: '0 * * * *'
@@ -19,8 +19,8 @@ jobs:
           import urllib.request, json, time
           from datetime import datetime, timezone
 
-          YOUR_GROUP = 35257285
-          FORBIDDEN = {
+          GROUPS = {
+              35257285: "The Second Augustan Legion",
               7497516: "Li-t-rs-Guild",
               4762273: "Praetorian Guard",
               4762276: "Urban Cohorts",
@@ -28,6 +28,7 @@ jobs:
               4762260: "Twelfth Thunderbolt Legion",
               4762265: "Twenty-First Predator Legion"
           }
+
           EXEMPT_RANKS = ("praetor", "consul", "consilium princi", "magister equitem", "caesar", "rome")
           EXEMPT_USERS = {"romanofficialtec", "zrastos", "forstaken237"}
 
@@ -40,30 +41,42 @@ jobs:
                   with urllib.request.urlopen(req) as res:
                       data = json.loads(res.read().decode())
                   for e in data.get("data", []):
-                      members[e["user"]["userId"]] = {"username": e["user"]["username"], "role": e["role"]["name"]}
+                      members[e["user"]["userId"]] = {
+                          "username": e["user"]["username"],
+                          "role": e["role"]["name"]
+                      }
                   cursor = data.get("nextPageCursor")
                   if not cursor: break
                   time.sleep(0.2)
               return members
 
-          yours = get_members(YOUR_GROUP)
+          rosters = {gid: get_members(gid) for gid in GROUPS}
+
           overlaps = []
-          for gid, gname in FORBIDDEN.items():
-              rival = get_members(gid)
-              for uid, info in yours.items():
+          for primary_gid, primary_name in GROUPS.items():
+              for uid, info in rosters[primary_gid].items():
                   if info["username"].lower() in EXEMPT_USERS: continue
                   if info["role"].lower().startswith(EXEMPT_RANKS): continue
-                  if uid in rival:
-                      overlaps.append({
-                          "userId": uid,
-                          "username": info["username"],
-                          "yourRole": info["role"],
-                          "groupId": gid,
-                          "groupName": gname,
-                          "rivalRole": rival[uid]["role"]
-                      })
 
-          out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "overlaps": overlaps}
+                  for other_gid, other_name in GROUPS.items():
+                      if primary_gid == other_gid: continue
+                      if uid in rosters[other_gid]:
+                          overlaps.append({
+                              "userId": uid,
+                              "username": info["username"],
+                              "primaryGroupId": primary_gid,
+                              "primaryGroupName": primary_name,
+                              "primaryRole": info["role"],
+                              "otherGroupId": other_gid,
+                              "otherGroupName": other_name,
+                              "otherRole": rosters[other_gid][uid]["role"]
+                          })
+
+          out = {
+              "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+              "groups": GROUPS,
+              "overlaps": overlaps
+          }
           with open("results.json", "w") as f:
               json.dump(out, f, indent=2)
           EOF
@@ -71,4 +84,4 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add results.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update scan" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update universal scan" && git push)
