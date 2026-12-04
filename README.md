@@ -1,1 +1,3 @@
-# faerxx's special tool
+SPQR Traitors & Roster Checker
+
+#made by faerxx
