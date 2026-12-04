@@ -1,45 +1,254 @@
 {
-  "updated": "2026-12-04 06:17 UTC",
+  "updated": "2026-12-04 06:23 UTC",
+  "groups": {
+    "35257285": "The Second Augustan Legion",
+    "7497516": "Li-t-rs-Guild",
+    "4762273": "Praetorian Guard",
+    "4762276": "Urban Cohorts",
+    "15168048": "Tenth Mounted Legion",
+    "4762260": "Twelfth Thunderbolt Legion",
+    "4762265": "Twenty-First Predator Legion"
+  },
   "overlaps": [
+    {
+      "userId": 246605362,
+      "username": "XFAS03",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Tiro",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Member"
+    },
     {
       "userId": 402083178,
       "username": "Virtual_Lego",
-      "yourRole": "Tiro",
-      "groupId": 7497516,
-      "groupName": "Li-t-rs-Guild",
-      "rivalRole": "Tiro"
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Tiro",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Li-t-rs-Guild",
+      "otherRole": "Tiro"
     },
     {
       "userId": 44751532,
       "username": "Savrcy",
-      "yourRole": "Optio",
-      "groupId": 7497516,
-      "groupName": "Li-t-rs-Guild",
-      "rivalRole": "Auxilia"
-    },
-    {
-      "userId": 948823056,
-      "username": "insuIyn",
-      "yourRole": "Speculatore",
-      "groupId": 7497516,
-      "groupName": "Li-t-rs-Guild",
-      "rivalRole": "Tiro"
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Optio",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Li-t-rs-Guild",
+      "otherRole": "Auxilia"
     },
     {
       "userId": 96416105,
       "username": "steliossouls",
-      "yourRole": "Speculatore",
-      "groupId": 4762273,
-      "groupName": "Praetorian Guard",
-      "rivalRole": "Exploratore"
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Speculatore",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Exploratore"
+    },
+    {
+      "userId": 948823056,
+      "username": "insuIyn",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Speculatore",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Li-t-rs-Guild",
+      "otherRole": "Tiro"
+    },
+    {
+      "userId": 402083178,
+      "username": "Virtual_Lego",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Li-t-rs-Guild",
+      "primaryRole": "Tiro",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Tiro"
+    },
+    {
+      "userId": 948823056,
+      "username": "insuIyn",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Li-t-rs-Guild",
+      "primaryRole": "Tiro",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Speculatore"
+    },
+    {
+      "userId": 44751532,
+      "username": "Savrcy",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Li-t-rs-Guild",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Optio"
+    },
+    {
+      "userId": 96416105,
+      "username": "steliossouls",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Exploratore",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Speculatore"
+    },
+    {
+      "userId": 1951826620,
+      "username": "SypherTec",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Imperator",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Imperator"
+    },
+    {
+      "userId": 1951826620,
+      "username": "SypherTec",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Imperator",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Emperor of Rome"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Princeps Consiliarorum",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Consul"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Princeps Consiliarorum",
+      "otherGroupId": 15168048,
+      "otherGroupName": "Tenth Mounted Legion",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Princeps Consiliarorum",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Consul"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Princeps Consiliarorum",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Consul"
     },
     {
       "userId": 246605362,
       "username": "XFAS03",
-      "yourRole": "Tiro",
-      "groupId": 4762276,
-      "groupName": "Urban Cohorts",
-      "rivalRole": "Member"
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Tiro"
+    },
+    {
+      "userId": 1951826620,
+      "username": "SypherTec",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Imperator",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Imperator"
+    },
+    {
+      "userId": 1951826620,
+      "username": "SypherTec",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Imperator",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Emperor of Rome"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 15168048,
+      "primaryGroupName": "Tenth Mounted Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Consul"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 15168048,
+      "primaryGroupName": "Tenth Mounted Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Princeps Consiliarorum"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 15168048,
+      "primaryGroupName": "Tenth Mounted Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Consul"
+    },
+    {
+      "userId": 203995959,
+      "username": "ValorZrastos",
+      "primaryGroupId": 15168048,
+      "primaryGroupName": "Tenth Mounted Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Consul"
+    },
+    {
+      "userId": 1951826620,
+      "username": "SypherTec",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Emperor of Rome",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Imperator"
+    },
+    {
+      "userId": 1951826620,
+      "username": "SypherTec",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Emperor of Rome",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Imperator"
     }
   ]
 }
