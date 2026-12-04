@@ -3,74 +3,348 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Legion & Paramilitary Audit</title>
+  <title>SPQR — Legion & Paramilitary Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; background: #0f1115; color: #e6e8ee; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 980px; }
-    .card { background: #171a21; border: 1px solid #262b36; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-    h1 { margin: 0 0 4px 0; font-size: 1.35rem; }
-    p { margin: 0; color: #8b93a7; font-size: 0.9rem; }
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #8b93a7; font-weight: 700; margin-bottom: 10px; }
-    .legion-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-    .legion-btn {
-      background: #232834;
-      color: #e6e8ee;
-      border: 1px solid #323949;
-      padding: 9px 14px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s;
+    :root {
+      --bg-obsidian: #0c0a09;
+      --bg-marble: #151210;
+      --bg-marble-elevated: #1c1815;
+      --gold: #c9a24b;
+      --gold-bright: #e4c170;
+      --gold-dim: rgba(201, 162, 75, 0.28);
+      --crimson: #8e1c1c;
+      --crimson-bright: #b32424;
+      --text-ivory: #f2ece1;
+      --text-stone: #9f9587;
+      --green-laurel: #4ca66b;
     }
-    .legion-btn:hover { background: #2e3545; border-color: #4b556d; }
-    .legion-btn.active { background: #c93b3b; border-color: #e04848; color: #fff; }
-    .restricted-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid #262b36; font-size: 0.85rem; color: #8b93a7; }
-    .restricted-note strong { color: #e6e8ee; }
 
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-    input { background: #171a21; border: 1px solid #262b36; color: #e6e8ee; padding: 10px 14px; border-radius: 7px; font-size: 0.9rem; flex: 1; min-width: 220px; }
-    .action-btn { background: #232834; color: #fff; border: 1px solid #323949; padding: 10px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; }
-    .action-btn:hover { background: #2e3545; }
-    .action-btn.primary { background: #c93b3b; border-color: #e04848; }
-    .action-btn.primary:hover { background: #e04848; }
-    .badge { background: #232834; padding: 9px 14px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; color: #ff6b6b; }
-    .badge.clean { color: #2ea043; }
+    * { box-sizing: border-box; }
 
-    .table-wrap { background: #171a21; border: 1px solid #262b36; border-radius: 10px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-    th, td { padding: 12px 16px; border-bottom: 1px solid #262b36; }
-    th { color: #8b93a7; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
-    a.user-link { color: #6ea8fe; text-decoration: none; font-weight: 600; }
-    a.user-link:hover { text-decoration: underline; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(142, 28, 28, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(201, 162, 75, 0.08), transparent 50%);
+      color: var(--text-ivory);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 28px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    /* Imperial Plaque Card */
+    .plaque {
+      background: linear-gradient(180deg, var(--bg-marble-elevated) 0%, var(--bg-marble) 100%);
+      border: 1px solid var(--gold-dim);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px rgba(201, 162, 75, 0.1),
+        0 18px 40px rgba(0, 0, 0, 0.65);
+      border-radius: 6px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .plaque::before,
+    .plaque::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.7rem;
+      opacity: 0.65;
+    }
+    .plaque::before { top: 8px; left: 10px; }
+    .plaque::after { top: 8px; right: 10px; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--gold-dim);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-family: "Cinzel", serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-family: "Cinzel", serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-ivory);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-stone);
+      font-size: 0.88rem;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      font-family: "Cinzel", serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: #211d1a;
+      color: var(--text-ivory);
+      border: 1px solid var(--gold-dim);
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .action-btn:hover {
+      background: #2b2520;
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(142, 28, 28, 0.45);
+    }
+
+    .action-btn.primary:hover {
+      background: linear-gradient(180deg, #c72929 0%, #9c1f1f 100%);
+      box-shadow: 0 4px 18px rgba(199, 41, 41, 0.6);
+    }
+
+    .section-label {
+      font-family: "Cinzel", serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .legion-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .legion-btn {
+      font-family: "Cinzel", serif;
+      background: #1d1916;
+      color: var(--text-ivory);
+      border: 1px solid rgba(201, 162, 75, 0.22);
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .legion-btn:hover {
+      background: #28221d;
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .legion-btn.active {
+      background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+      border-color: var(--gold-bright);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(142, 28, 28, 0.55);
+    }
+
+    .restricted-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(201, 162, 75, 0.18);
+      font-size: 0.86rem;
+      color: var(--text-stone);
+      line-height: 1.5;
+    }
+
+    .restricted-note strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* Search & Status Bar */
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    input {
+      background: var(--bg-marble);
+      border: 1px solid var(--gold-dim);
+      color: var(--text-ivory);
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      flex: 1;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    input::placeholder {
+      color: var(--text-stone);
+    }
+
+    .badge {
+      font-family: "Cinzel", serif;
+      background: rgba(142, 28, 28, 0.25);
+      border: 1px solid rgba(224, 72, 72, 0.45);
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ff8585;
+    }
+
+    .badge.clean {
+      background: rgba(76, 166, 107, 0.15);
+      border-color: rgba(76, 166, 107, 0.4);
+      color: var(--green-laurel);
+    }
+
+    /* Roster Table */
+    .table-wrap {
+      background: var(--bg-marble);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      overflow-x: auto;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      font-family: "Cinzel", serif;
+      background: #1b1714;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    td {
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.12);
+      color: var(--text-ivory);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(201, 162, 75, 0.05);
+    }
+
+    a.user-link {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    a.user-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(201, 162, 75, 0.2);
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 0.84rem;
+      color: #dfd6c7;
+    }
+
+    .empty-cell {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-stone);
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="card">
+    <div class="plaque">
       <div class="top-bar">
         <div>
-          <h1>Universal Legion &amp; Paramilitary Audit</h1>
-          <p id="updated">Loading latest scan...</p>
+          <div class="eyebrow">S · P · Q · R &nbsp;//&nbsp; IMPERIAL CENSUS</div>
+          <h1>Legion &amp; Paramilitary Roster Audit</h1>
+          <p class="subtitle" id="updated">Consulting the imperial archives...</p>
         </div>
         <div class="top-actions">
           <button class="action-btn primary" id="refreshBtn" onclick="loadData(true)">Rescan / Reload</button>
           <a class="action-btn" href="https://github.com/kz1x/dj-s-poaching-tool/actions/workflows/scan.yml" target="_blank" rel="noopener">Run Live Scan</a>
-          <button class="action-btn" id="copyBtn" onclick="copyList()">Copy List</button>
+          <button class="action-btn" id="copyBtn" onclick="copyList()">Copy Roster</button>
         </div>
       </div>
 
-      <div class="label">Select Your Legion / Paramilitary:</div>
+      <div class="section-label">Select Your Legion or Paramilitary Unit</div>
       <div class="legion-buttons" id="buttonBar"></div>
       <div class="restricted-note" id="restrictedInfo"></div>
     </div>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search username, rank, or group..." oninput="render()" />
+      <input type="text" id="searchInput" placeholder="Search legionnaire name, rank, or restricted unit..." oninput="render()" />
       <div id="countBadge" class="badge">0 Flagged</div>
     </div>
 
@@ -78,14 +352,14 @@
       <table>
         <thead>
           <tr>
-            <th>Roblox User</th>
-            <th id="colYourRank">Your Rank</th>
-            <th>Found In (Restricted Group)</th>
-            <th>Their Rank There</th>
+            <th>Legionnaire</th>
+            <th id="colYourRank">Unit Rank</th>
+            <th>Found In (Restricted Unit)</th>
+            <th>Foreign Rank</th>
           </tr>
         </thead>
         <tbody id="tbody">
-          <tr><td colspan="4">Loading...</td></tr>
+          <tr><td colspan="4" class="empty-cell">Loading census records...</td></tr>
         </tbody>
       </table>
     </div>
@@ -106,7 +380,7 @@
         .then(data => {
           allRows = data.overlaps || [];
           groups = data.groups || {};
-          document.getElementById("updated").textContent = `Last updated: ${data.updated} (Auto-scans every hour)`;
+          document.getElementById("updated").textContent = `Last updated: ${data.updated} • Auto-audits hourly`;
 
           if (!groups[selectedGroupId]) {
             selectedGroupId = Object.keys(groups)[0];
@@ -120,7 +394,7 @@
           }
         })
         .catch(() => {
-          document.getElementById("updated").textContent = "Waiting for scan to finish...";
+          document.getElementById("updated").textContent = "Awaiting initial census scan...";
           if (manual) btn.textContent = "Rescan / Reload";
         });
     }
@@ -142,13 +416,13 @@
     }
 
     function render() {
-      const myGroupName = groups[selectedGroupId] || "Your Group";
+      const myGroupName = groups[selectedGroupId] || "Your Unit";
       const otherNames = Object.entries(groups)
         .filter(([gid]) => gid !== selectedGroupId)
         .map(([, name]) => name);
 
       document.getElementById("restrictedInfo").innerHTML =
-        `Checking <strong>${myGroupName}</strong> against restricted groups: <strong>${otherNames.join(", ")}</strong>`;
+        `Auditing <strong>${myGroupName}</strong> against restricted units: <strong>${otherNames.join(" • ")}</strong>`;
       document.getElementById("colYourRank").textContent = `${myGroupName} Rank`;
 
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -169,16 +443,16 @@
       badge.className = "badge " + (currentFiltered.length === 0 ? "clean" : "");
 
       if (!currentFiltered.length) {
-        tbody.innerHTML = `<tr><td colspan="4">No overlapping members found for ${myGroupName}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-cell">No dual-enlistment violations found for ${myGroupName}.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = currentFiltered.map(r => `
         <tr>
           <td><a class="user-link" href="https://www.roblox.com/users/${r.userId}/profile" target="_blank" rel="noopener">${r.username}</a></td>
-          <td>${r.primaryRole}</td>
+          <td><span class="rank-pill">${r.primaryRole}</span></td>
           <td><a class="user-link" href="https://www.roblox.com/communities/${r.otherGroupId}" target="_blank" rel="noopener">${r.otherGroupName}</a></td>
-          <td>${r.otherRole}</td>
+          <td><span class="rank-pill">${r.otherRole}</span></td>
         </tr>
       `).join("");
     }
@@ -191,7 +465,7 @@
       navigator.clipboard.writeText(text);
       const btn = document.getElementById("copyBtn");
       btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy List"), 1500);
+      setTimeout(() => (btn.textContent = "Copy Roster"), 1500);
     }
 
     loadData();
