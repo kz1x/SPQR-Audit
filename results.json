@@ -2,7 +2,7 @@
   "updated": "2026-12-04 08:51 UTC",
   "groups": {
     "35257285": "The Second Augustan Legion",
-    "7497516": "Li-t-rs-Guild",
+    "7497516": "Lictors Guild",
     "4762273": "Praetorian Guard",
     "4762276": "Urban Cohorts",
     "15168048": "Tenth Mounted Legion",
@@ -27,7 +27,7 @@
       "primaryGroupName": "The Second Augustan Legion",
       "primaryRole": "Tiro",
       "otherGroupId": 7497516,
-      "otherGroupName": "Li-t-rs-Guild",
+      "otherGroupName": "Lictors Guild",
       "otherRole": "Tiro"
     },
     {
@@ -37,7 +37,7 @@
       "primaryGroupName": "The Second Augustan Legion",
       "primaryRole": "Optio",
       "otherGroupId": 7497516,
-      "otherGroupName": "Li-t-rs-Guild",
+      "otherGroupName": "Lictors Guild",
       "otherRole": "Auxilia"
     },
     {
@@ -57,14 +57,14 @@
       "primaryGroupName": "The Second Augustan Legion",
       "primaryRole": "Speculatore",
       "otherGroupId": 7497516,
-      "otherGroupName": "Li-t-rs-Guild",
+      "otherGroupName": "Lictors Guild",
       "otherRole": "Tiro"
     },
     {
       "userId": 402083178,
       "username": "Virtual_Lego",
       "primaryGroupId": 7497516,
-      "primaryGroupName": "Li-t-rs-Guild",
+      "primaryGroupName": "Lictors Guild",
       "primaryRole": "Tiro",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
@@ -74,7 +74,7 @@
       "userId": 948823056,
       "username": "insuIyn",
       "primaryGroupId": 7497516,
-      "primaryGroupName": "Li-t-rs-Guild",
+      "primaryGroupName": "Lictors Guild",
       "primaryRole": "Tiro",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
@@ -84,7 +84,7 @@
       "userId": 44751532,
       "username": "Savrcy",
       "primaryGroupId": 7497516,
-      "primaryGroupName": "Li-t-rs-Guild",
+      "primaryGroupName": "Lictors Guild",
       "primaryRole": "Auxilia",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
