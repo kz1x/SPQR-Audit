@@ -162,34 +162,49 @@
     .legion-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 10px;
     }
 
     .legion-btn {
       font-family: "Cinzel", serif;
-      background: #1d1916;
-      color: var(--text-ivory);
-      border: 1px solid rgba(201, 162, 75, 0.22);
-      padding: 10px 15px;
+      background: var(--unit-bg, #18181b);
+      color: var(--unit-text, #ffffff);
+      border: 1.5px solid var(--unit-border, rgba(201, 162, 75, 0.35));
+      padding: 9px 14px;
       border-radius: 4px;
       font-weight: 700;
       font-size: 0.82rem;
       letter-spacing: 0.04em;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-shadow: var(--unit-shadow, 0 1px 3px rgba(0, 0, 0, 0.85));
+      opacity: 0.82;
       transition: all 0.18s ease;
     }
 
     .legion-btn:hover {
-      background: #28221d;
-      border-color: var(--gold);
+      opacity: 1;
       transform: translateY(-1px);
+      border-color: var(--gold-bright);
     }
 
     .legion-btn.active {
-      background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+      opacity: 1;
       border-color: var(--gold-bright);
-      color: #fff;
-      box-shadow: 0 0 16px rgba(142, 28, 28, 0.55);
+      box-shadow: 0 0 18px var(--unit-glow, rgba(201, 162, 75, 0.5)), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .legion-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      background: rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
     }
 
     .restricted-note {
@@ -391,6 +406,65 @@
       "4762265": "Twenty-First Predator Legion"
     };
 
+    const UNIT_THEMES = {
+      // Black - The Second Augustan Legion
+      "35257285": {
+        bg: "#121215",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.9)",
+        border: "#52525b",
+        glow: "rgba(228, 193, 112, 0.55)"
+      },
+      // Blue - Twelfth Thunderbolt Legion
+      "4762260": {
+        bg: "#143b7a",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#3b82f6",
+        glow: "rgba(59, 130, 246, 0.65)"
+      },
+      // Black - Twenty-First Predator Legion
+      "4762265": {
+        bg: "#121215",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.9)",
+        border: "#52525b",
+        glow: "rgba(228, 193, 112, 0.55)"
+      },
+      // Red - Tenth Mounted Legion
+      "15168048": {
+        bg: "#8b1a1a",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#ef4444",
+        glow: "rgba(239, 68, 68, 0.65)"
+      },
+      // Purple / Dark Violet - Praetorian Guard
+      "4762273": {
+        bg: "#4c1d75",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#a855f7",
+        glow: "rgba(168, 85, 247, 0.65)"
+      },
+      // Red - Urban Cohorts
+      "4762276": {
+        bg: "#8b1a1a",
+        text: "#ffffff",
+        shadow: "0 1px 3px rgba(0, 0, 0, 0.85)",
+        border: "#ef4444",
+        glow: "rgba(239, 68, 68, 0.65)"
+      },
+      // White - Li-t-rs-Guild
+      "7497516": {
+        bg: "#f4f1ea",
+        text: "#121110",
+        shadow: "none",
+        border: "#d6d3d1",
+        glow: "rgba(255, 255, 255, 0.65)"
+      }
+    };
+
     const EXEMPT_RANKS = [
       "praetor",
       "consul",
@@ -413,6 +487,7 @@
 
     let allRows = [];
     let cachedRosters = {};
+    let groupIcons = {};
     let groups = { ...DEFAULT_GROUPS };
     let selectedGroupId = "35257285";
     let currentFiltered = [];
@@ -420,6 +495,21 @@
     function isExemptRole(roleName) {
       const r = roleName.toLowerCase().trim();
       return EXEMPT_RANKS.some(prefix => r.startsWith(prefix));
+    }
+
+    async function loadGroupIcons() {
+      const ids = Object.keys(groups).join(",");
+      try {
+        const res = await fetch(`https://thumbnails.roproxy.com/v1/groups/icons?groupIds=${ids}&size=150x150&format=Png&isCircular=false`);
+        if (!res.ok) return;
+        const json = await res.json();
+        for (const item of json.data || []) {
+          if (item.imageUrl) {
+            groupIcons[String(item.targetId)] = item.imageUrl;
+          }
+        }
+        buildButtons();
+      } catch {}
     }
 
     function loadCachedData() {
@@ -432,11 +522,13 @@
           if (!groups[selectedGroupId]) selectedGroupId = Object.keys(groups)[0];
           buildButtons();
           render();
+          loadGroupIcons();
         })
         .catch(() => {
           document.getElementById("updated").textContent = "Click \"Run Live Scan\" to audit Roblox rosters live.";
           buildButtons();
           render();
+          loadGroupIcons();
         });
     }
 
@@ -526,7 +618,28 @@
       Object.entries(groups).forEach(([gid, name]) => {
         const btn = document.createElement("button");
         btn.className = "legion-btn" + (gid === selectedGroupId ? " active" : "");
-        btn.textContent = name;
+
+        const theme = UNIT_THEMES[gid];
+        if (theme) {
+          btn.style.setProperty("--unit-bg", theme.bg);
+          btn.style.setProperty("--unit-text", theme.text);
+          btn.style.setProperty("--unit-shadow", theme.shadow);
+          btn.style.setProperty("--unit-border", theme.border);
+          btn.style.setProperty("--unit-glow", theme.glow);
+        }
+
+        if (groupIcons[gid]) {
+          const img = document.createElement("img");
+          img.className = "legion-icon";
+          img.src = groupIcons[gid];
+          img.alt = "";
+          btn.appendChild(img);
+        }
+
+        const span = document.createElement("span");
+        span.textContent = name;
+        btn.appendChild(span);
+
         btn.onclick = () => {
           selectedGroupId = gid;
           buildButtons();
