@@ -5,403 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Second Augustan Legion - Roster Audit</title>
   <style>
-    :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --border: #262b36;
-      --text: #e6e8ee;
-      --muted: #8b93a7;
-      --accent: #c93b3b;
-      --accent-hover: #e04848;
-      --green: #2ea043;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px;
-      display: flex;
-      justify-content: center;
-    }
-    .container {
-      width: 100%;
-      max-width: 960px;
-    }
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .header h1 {
-      margin: 0 0 6px 0;
-      font-size: 1.35rem;
-    }
-    .header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .actions {
-      display: flex;
-      gap: 10px;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    button:hover:not(:disabled) { background: var(--accent-hover); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button.secondary {
-      background: #232834;
-      border: 1px solid var(--border);
-    }
-    button.secondary:hover:not(:disabled) { background: #2d3342; }
-
-    .status-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: #222631;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
-    .status-text {
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    input[type="text"] {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 7px;
-      font-size: 0.9rem;
-      width: 280px;
-    }
-    .badge {
-      background: #232834;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .badge.clean { color: var(--green); }
-    .badge.flagged { color: #ff6b6b; }
-
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-    th, td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
-    a {
-      color: #6ea8fe;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover { text-decoration: underline; }
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-    }
+    body { margin: 0; background: #0f1115; color: #e6e8ee; font-family: sans-serif; padding: 24px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 900px; }
+    .card { background: #171a21; border: 1px solid #262b36; border-radius: 10px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { margin: 0 0 4px 0; font-size: 1.3rem; }
+    p { margin: 0; color: #8b93a7; font-size: 0.9rem; }
+    button { background: #c93b3b; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #e04848; }
+    table { width: 100%; border-collapse: collapse; background: #171a21; border: 1px solid #262b36; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid #262b36; text-align: left; font-size: 0.9rem; }
+    th { color: #8b93a7; font-size: 0.8rem; text-transform: uppercase; }
+    a { color: #6ea8fe; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
+    <div class="card">
       <div>
         <h1>The Second Augustan Legion — Group Audit</h1>
-        <p>Checks Group <strong>35257285</strong> against 6 restricted groups (exempt ranks &amp; users excluded)</p>
+        <p id="updated">Loading latest scan...</p>
       </div>
-      <div class="actions">
-        <button id="scanBtn" onclick="runAudit()">Run Audit Scan</button>
-        <button id="copyBtn" class="secondary" onclick="copyResults()" disabled>Copy List</button>
-      </div>
+      <button onclick="copyList()">Copy List</button>
     </div>
-
-    <div class="status-box">
-      <div class="status-text">
-        <span id="statusLabel">Ready to scan.</span>
-        <span id="progressPct">0%</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-    </div>
-
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Filter by username or group..." oninput="renderTable()" />
-      <div id="countBadge" class="badge">0 Flagged Entries</div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Roblox User</th>
-            <th>User ID</th>
-            <th>Legion Rank</th>
-            <th>Restricted Group</th>
-            <th>Their Rank</th>
-          </tr>
-        </thead>
-        <tbody id="resultsBody">
-          <tr>
-            <td colspan="5" class="empty-state">Click <strong>Run Audit Scan</strong> to fetch live Roblox rosters.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Roblox User</th>
+          <th>Legion Rank</th>
+          <th>Restricted Group</th>
+          <th>Their Rank</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="4">Loading...</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <script>
-    const YOUR_GROUP_ID = 35257285;
-
-    const FORBIDDEN_GROUPS = {
-      7497516: "Li-t-rs-Guild",
-      4762273: "Praetorian Guard",
-      4762276: "Urban Cohorts",
-      15168048: "Tenth Mounted Legion",
-      4762260: "Twelfth Thunderbolt Legion",
-      4762265: "Twenty-First Predator Legion"
-    };
-
-    const EXEMPT_RANKS = [
-      "praetor",
-      "consul",
-      "consilium princi",
-      "magister equitem",
-      "caesar",
-      "rome"
-    ];
-
-    const EXEMPT_USERS = new Set([
-      "romanofficialtec",
-      "zrastos",
-      "forstaken237"
-    ]);
-
-    let allOverlaps = [];
-
-    function setProgress(pct, text) {
-      document.getElementById("progressFill").style.width = pct + "%";
-      document.getElementById("progressPct").textContent = Math.round(pct) + "%";
-      if (text) document.getElementById("statusLabel").textContent = text;
-    }
-
-    async function fetchWithTimeout(url, ms = 9000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), ms);
-      try {
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timer);
-        return res;
-      } catch (err) {
-        clearTimeout(timer);
-        throw err;
-      }
-    }
-
-    async function fetchRobloxJson(targetUrl) {
-      const proxies = [
-        (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-        (u) => `https://thingproxy.freeboard.io/fetch/${u}`,
-        (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`
-      ];
-
-      for (let attempt = 0; attempt < 6; attempt++) {
-        const proxyUrl = proxies[attempt % proxies.length](targetUrl);
-        try {
-          const res = await fetchWithTimeout(proxyUrl, 9000);
-          if (res.status === 429) {
-            await new Promise((r) => setTimeout(r, 3000));
-            continue;
-          }
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          if (data && Array.isArray(data.data)) return data;
-        } catch (err) {
-          await new Promise((r) => setTimeout(r, 800));
+    let rows = [];
+    fetch("results.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        rows = data.overlaps || [];
+        document.getElementById("updated").textContent = `Last updated: ${data.updated} (${rows.length} flagged)`;
+        const tbody = document.getElementById("tbody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="4">No overlapping members found.</td></tr>`;
+          return;
         }
-      }
-      throw new Error("Roblox proxy timed out. Wait 15 seconds and click Run Audit Scan again.");
-    }
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><a href="https://www.roblox.com/users/${r.userId}/profile" target="_blank">${r.username}</a></td>
+            <td>${r.yourRole}</td>
+            <td><a href="https://www.roblox.com/communities/${r.groupId}" target="_blank">${r.groupName}</a></td>
+            <td>${r.rivalRole}</td>
+          </tr>
+        `).join("");
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Waiting for first scan to finish...";
+      });
 
-    async function getGroupMembers(groupId) {
-      const members = new Map();
-      let cursor = "";
-
-      while (true) {
-        let url = `https://groups.roblox.com/v1/groups/${groupId}/users?limit=100&sortOrder=Asc`;
-        if (cursor) url += `&cursor=${encodeURIComponent(cursor)}`;
-
-        const data = await fetchRobloxJson(url);
-        for (const entry of data.data || []) {
-          members.set(entry.user.userId, {
-            username: entry.user.username,
-            role: entry.role.name
-          });
-        }
-
-        cursor = data.nextPageCursor;
-        if (!cursor) break;
-        await new Promise((r) => setTimeout(r, 250));
-      }
-      return members;
-    }
-
-    function isExempt(username, roleName) {
-      if (EXEMPT_USERS.has(username.toLowerCase())) return true;
-      const lowerRole = roleName.toLowerCase();
-      return EXEMPT_RANKS.some((prefix) => lowerRole.startsWith(prefix));
-    }
-
-    async function runAudit() {
-      const scanBtn = document.getElementById("scanBtn");
-      const copyBtn = document.getElementById("copyBtn");
-      scanBtn.disabled = true;
-      copyBtn.disabled = true;
-      allOverlaps = [];
-      renderTable();
-
-      try {
-        setProgress(5, "Fetching The Second Augustan Legion (35257285)...");
-        const yourMembers = await getGroupMembers(YOUR_GROUP_ID);
-
-        const groupEntries = Object.entries(FORBIDDEN_GROUPS);
-        const stepSize = 85 / groupEntries.length;
-
-        for (let i = 0; i < groupEntries.length; i++) {
-          const [groupId, groupName] = groupEntries[i];
-          const currentPct = 15 + i * stepSize;
-          setProgress(currentPct, `Scanning ${groupName} (${groupId})... [${i + 1}/${groupEntries.length}]`);
-
-          const rivalMembers = await getGroupMembers(groupId);
-
-          for (const [userId, info] of yourMembers.entries()) {
-            if (isExempt(info.username, info.role)) continue;
-
-            if (rivalMembers.has(userId)) {
-              allOverlaps.push({
-                userId,
-                username: info.username,
-                yourRole: info.role,
-                groupId,
-                groupName,
-                rivalRole: rivalMembers.get(userId).role
-              });
-            }
-          }
-          renderTable();
-        }
-
-        setProgress(100, `Scan complete. Checked ${yourMembers.size} legion members across 6 groups.`);
-        copyBtn.disabled = allOverlaps.length === 0;
-      } catch (err) {
-        setProgress(0, "Error: " + err.message);
-      } finally {
-        scanBtn.disabled = false;
-      }
-    }
-
-    function renderTable() {
-      const tbody = document.getElementById("resultsBody");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const badge = document.getElementById("countBadge");
-
-      const filtered = allOverlaps.filter((item) =>
-        item.username.toLowerCase().includes(query) ||
-        item.groupName.toLowerCase().includes(query) ||
-        item.yourRole.toLowerCase().includes(query)
-      );
-
-      badge.textContent = `${filtered.length} Flagged ${filtered.length === 1 ? "Entry" : "Entries"}`;
-      badge.className = "badge " + (filtered.length > 0 ? "flagged" : "clean");
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No overlapping members found.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((row) => `
-        <tr>
-          <td><a href="https://www.roblox.com/users/${row.userId}/profile" target="_blank" rel="noopener">${row.username}</a></td>
-          <td>${row.userId}</td>
-          <td>${row.yourRole}</td>
-          <td><a href="https://www.roblox.com/communities/${row.groupId}" target="_blank" rel="noopener">${row.groupName}</a></td>
-          <td>${row.rivalRole}</td>
-        </tr>
-      `).join("");
-    }
-
-    function copyResults() {
-      if (!allOverlaps.length) return;
-      const text = allOverlaps
-        .map((r) => `${r.username} (${r.userId}) | Legion Rank: ${r.yourRole} | Restricted Group: ${r.groupName} | Rank: ${r.rivalRole}`)
-        .join("\n");
+    function copyList() {
+      const text = rows.map(r => `${r.username} | Legion: ${r.yourRole} | In: ${r.groupName} (${r.rivalRole})`).join("\n");
       navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy List"), 1500);
     }
   </script>
 </body>
