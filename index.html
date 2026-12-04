@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPQR — Legion & Paramilitary Audit</title>
+  <title>SPQR - Legion & Paramilitary Audit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -322,6 +322,17 @@
       color: var(--text-stone);
       font-style: italic;
     }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-family: "Cinzel", serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -335,7 +346,8 @@
         </div>
         <div class="top-actions">
           <button class="action-btn primary" id="liveScanBtn" onclick="runLiveScan()">Run Live Scan</button>
-          <button class="action-btn" id="copyBtn" onclick="copyList()">Copy Roster</button>
+          <button class="action-btn" id="copyFlaggedBtn" onclick="copyFlagged()">Copy Flagged</button>
+          <button class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
         </div>
       </div>
 
@@ -364,6 +376,8 @@
         </tbody>
       </table>
     </div>
+
+    <div class="footer">✦ By @faerxx ✦</div>
   </div>
 
   <script>
@@ -398,6 +412,7 @@
     ]);
 
     let allRows = [];
+    let cachedRosters = {};
     let groups = { ...DEFAULT_GROUPS };
     let selectedGroupId = "35257285";
     let currentFiltered = [];
@@ -448,6 +463,7 @@
         if (!cursor) break;
         await new Promise(r => setTimeout(r, 150));
       }
+      cachedRosters[gid] = members;
       return members;
     }
 
@@ -562,15 +578,45 @@
       `).join("");
     }
 
-    function copyList() {
-      if (!currentFiltered.length) return;
+    function copyFlagged() {
+      const btn = document.getElementById("copyFlaggedBtn");
+      if (!currentFiltered.length) {
+        btn.textContent = "None Flagged";
+        setTimeout(() => (btn.textContent = "Copy Flagged"), 1500);
+        return;
+      }
       const text = currentFiltered
         .map(r => `${r.username} | ${r.primaryGroupName}: ${r.primaryRole} | Restricted: ${r.otherGroupName} (${r.otherRole})`)
         .join("\n");
       navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy Roster"), 1500);
+      btn.textContent = `Copied (${currentFiltered.length})!`;
+      setTimeout(() => (btn.textContent = "Copy Flagged"), 1500);
+    }
+
+    async function copyAllMembers() {
+      const btn = document.getElementById("copyAllBtn");
+      const myGroupName = groups[selectedGroupId] || "Unit";
+      btn.disabled = true;
+
+      try {
+        let roster = cachedRosters[selectedGroupId];
+        if (!roster) {
+          btn.textContent = "Fetching Roster...";
+          roster = await fetchGroupLive(selectedGroupId);
+        }
+
+        const lines = Array.from(roster.values()).map(m => `${m.username} (${m.role})`);
+        const header = `=== ${myGroupName} Full Roster (${lines.length} Members) ===\n`;
+        await navigator.clipboard.writeText(header + lines.join("\n"));
+
+        btn.textContent = `Copied (${lines.length})!`;
+        setTimeout(() => (btn.textContent = "Copy All Members"), 1800);
+      } catch (err) {
+        btn.textContent = "Fetch Failed";
+        setTimeout(() => (btn.textContent = "Copy All Members"), 1800);
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     loadCachedData();
