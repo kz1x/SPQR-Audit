@@ -477,6 +477,38 @@
       "rome"
     ];
 
+    const RANK_ORDER = [
+      "emperor of rome",
+      "imperator",
+      "caesar",
+      "consilium principis",
+      "consilium princi",
+      "princeps consiliarorum",
+      "magister equitem",
+      "consul",
+      "praetor",
+      "dux",
+      "legate legionis",
+      "tribunus laticlavius",
+      "praefectus castorum",
+      "tribunus angusticlavius",
+      "praefectus",
+      "primus pilus",
+      "senior speculatore",
+      "centurion",
+      "optio",
+      "speculatore",
+      "aquiliferi",
+      "signiferi",
+      "hastillarius",
+      "tesserarius",
+      "decanus",
+      "immunes",
+      "milites",
+      "auxilia",
+      "tiro"
+    ];
+
     const EXEMPT_USERS = new Set([
       "romanofficialtec",
       "zrastos",
@@ -495,6 +527,12 @@
     let lastUpdatedTimestamp = null;
     let statusPrefix = "";
     let statusSuffix = "";
+
+    function getRankPriority(member) {
+      const roleLower = (member.role || "").toLowerCase().trim();
+      const idx = RANK_ORDER.findIndex(r => roleLower.startsWith(r));
+      return idx === -1 ? 999 : idx;
+    }
 
     function ensureUnitLinkButton() {
       const controls = document.querySelector(".controls");
@@ -768,7 +806,11 @@
             m.username.toLowerCase().includes(query) ||
             m.role.toLowerCase().includes(query)
           )
-          .sort((a, b) => (b.rank - a.rank) || a.username.localeCompare(b.username, undefined, { sensitivity: "base" }));
+          .sort((a, b) =>
+            (getRankPriority(a) - getRankPriority(b)) ||
+            ((b.rank || 0) - (a.rank || 0)) ||
+            a.username.localeCompare(b.username, undefined, { sensitivity: "base" })
+          );
 
         badge.textContent = `${membersList.length} Members`;
         badge.className = "badge neutral";
