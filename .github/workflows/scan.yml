@@ -29,8 +29,29 @@ jobs:
               4762265: "Twenty-First Predator Legion"
           }
 
-          EXEMPT_RANKS = ("praetor", "consul", "consilium princi", "magister equitem", "caesar", "rome")
-          EXEMPT_USERS = {"romanofficialtec", "zrastos", "forstaken237"}
+          EXEMPT_RANKS = (
+              "praetor",
+              "consul",
+              "consilium princi",
+              "princeps consiliarorum",
+              "magister equitem",
+              "caesar",
+              "imperator",
+              "emperor of rome",
+              "rome"
+          )
+
+          EXEMPT_USERS = {
+              "romanofficialtec",
+              "zrastos",
+              "valorzrastos",
+              "forstaken237",
+              "syphertec"
+          }
+
+          def is_exempt_role(role_name):
+              r = role_name.lower().strip()
+              return r.startswith(EXEMPT_RANKS)
 
           def get_members(gid):
               members, cursor = {}, ""
@@ -56,11 +77,13 @@ jobs:
           for primary_gid, primary_name in GROUPS.items():
               for uid, info in rosters[primary_gid].items():
                   if info["username"].lower() in EXEMPT_USERS: continue
-                  if info["role"].lower().startswith(EXEMPT_RANKS): continue
+                  if is_exempt_role(info["role"]): continue
 
                   for other_gid, other_name in GROUPS.items():
                       if primary_gid == other_gid: continue
                       if uid in rosters[other_gid]:
+                          other_role = rosters[other_gid][uid]["role"]
+                          if is_exempt_role(other_role): continue
                           overlaps.append({
                               "userId": uid,
                               "username": info["username"],
@@ -69,7 +92,7 @@ jobs:
                               "primaryRole": info["role"],
                               "otherGroupId": other_gid,
                               "otherGroupName": other_name,
-                              "otherRole": rosters[other_gid][uid]["role"]
+                              "otherRole": other_role
                           })
 
           out = {
