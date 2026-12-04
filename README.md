@@ -1,3 +1,3 @@
-SPQR Traitors & Roster Checker
+# SPQR Traitors & Roster Checker
 
 #made by faerxx
