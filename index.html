@@ -220,6 +220,71 @@
       flex-shrink: 0;
     }
 
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .lb-card {
+      background: #191512;
+      border: 1px solid rgba(201, 162, 75, 0.22);
+      border-radius: 4px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lb-card:hover {
+      background: #221d19;
+      border-color: var(--gold);
+    }
+
+    .lb-card.active-unit {
+      border-color: var(--gold-bright);
+      background: #251f18;
+    }
+
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .lb-pos {
+      font-family: "Cinzel", serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .lb-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-count {
+      font-family: "Cinzel", serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(201, 162, 75, 0.12);
+      border: 1px solid rgba(201, 162, 75, 0.25);
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
     .controls {
       display: flex;
       gap: 10px;
@@ -373,6 +438,11 @@
 
       <div class="section-label">Select Your Legion or Paramilitary Unit</div>
       <div class="legion-buttons" id="buttonBar"></div>
+    </div>
+
+    <div class="plaque">
+      <div class="section-label">Unit Member Leaderboard (Most Members)</div>
+      <div class="leaderboard-grid" id="leaderboardBar"></div>
     </div>
 
     <div class="controls">
@@ -616,6 +686,53 @@
       return fallbackIdx === -1 ? 999 : 100 + fallbackIdx;
     }
 
+    function renderLeaderboard() {
+      const lb = document.getElementById("leaderboardBar");
+      if (!lb) return;
+
+      const entries = Object.entries(groups).map(([gid, name]) => {
+        const roster = cachedRosters[gid];
+        return {
+          gid,
+          name,
+          count: roster ? roster.size : null
+        };
+      });
+
+      entries.sort((a, b) => {
+        if (a.count === null && b.count === null) {
+          return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+        }
+        if (a.count === null) return 1;
+        if (b.count === null) return -1;
+        return (b.count - a.count) || a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+      });
+
+      lb.innerHTML = entries.map((item, idx) => {
+        const isActive = item.gid === selectedGroupId;
+        const countText = item.count === null ? "Pending" : `${item.count} Members`;
+        return `
+          <div class="lb-card${isActive ? " active-unit" : ""}" onclick="selectUnit('${item.gid}')">
+            <div class="lb-left">
+              <span class="lb-pos">#${idx + 1}</span>
+              <span class="lb-name">${item.name}</span>
+            </div>
+            <span class="lb-count">${countText}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function selectUnit(gid) {
+      selectedGroupId = gid;
+      buildButtons();
+      renderLeaderboard();
+      if (showingAllMembers && !cachedRosters[selectedGroupId]) {
+        await ensureRosterLoaded();
+      }
+      render();
+    }
+
     function ensureUnitLinkButton() {
       const controls = document.querySelector(".controls");
       const toggleBtn = document.getElementById("toggleMembersBtn");
@@ -702,6 +819,7 @@
           lastUpdatedTimestamp = null;
           document.getElementById("updated").textContent = "Showing archive backup (rate limit hit)";
         }
+        renderLeaderboard();
         render();
       } catch {}
     }
@@ -732,6 +850,7 @@
         await new Promise(r => setTimeout(r, 150));
       }
       cachedRosters[gid] = members;
+      renderLeaderboard();
       return members;
     }
 
@@ -782,6 +901,7 @@
         statusPrefix = "Updated ";
         statusSuffix = " • All 7 units audited in real time";
         refreshRelativeTime();
+        renderLeaderboard();
         render();
       } catch (err) {
         await loadFallbackCache();
@@ -820,14 +940,7 @@
         span.textContent = name;
         btn.appendChild(span);
 
-        btn.onclick = async () => {
-          selectedGroupId = gid;
-          buildButtons();
-          if (showingAllMembers && !cachedRosters[selectedGroupId]) {
-            await ensureRosterLoaded();
-          }
-          render();
-        };
+        btn.onclick = () => selectUnit(gid);
         bar.appendChild(btn);
       });
       ensureUnitLinkButton();
@@ -862,6 +975,7 @@
 
     function render() {
       ensureUnitLinkButton();
+      renderLeaderboard();
       const myGroupName = groups[selectedGroupId] || "Your Unit";
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const thead = document.getElementById("thead");
@@ -991,6 +1105,7 @@
     }
 
     buildButtons();
+    renderLeaderboard();
     loadGroupIcons();
     runLiveScan();
   </script>
