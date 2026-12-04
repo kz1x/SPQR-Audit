@@ -173,7 +173,7 @@
       color: var(--gold-bright);
     }
 
-    .action-btn.roblox-corner {
+    .action-btn.leaderboard-corner {
       background: linear-gradient(180deg, #25201b 0%, #181411 100%);
       border-color: var(--gold-dim);
       color: var(--gold-bright);
@@ -181,10 +181,16 @@
       font-size: 0.76rem;
     }
 
-    .action-btn.roblox-corner:hover {
+    .action-btn.leaderboard-corner:hover {
       border-color: var(--gold-bright);
       background: linear-gradient(180deg, #2f2821 0%, #1d1814 100%);
       box-shadow: 0 0 14px rgba(201, 162, 75, 0.25);
+    }
+
+    .action-btn.leaderboard-corner.active-panel {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, #33291e 0%, #1f1914 100%);
+      box-shadow: 0 0 14px rgba(201, 162, 75, 0.22);
     }
 
     .section-label {
@@ -243,6 +249,16 @@
       object-fit: cover;
       border: 1px solid rgba(128, 128, 128, 0.45);
       background: rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .lb-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid rgba(201, 162, 75, 0.42);
+      background: rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
@@ -514,14 +530,16 @@
             <button type="button" class="action-btn" id="copyAllBtn" onclick="copyAllMembers()">Copy All Members</button>
           </div>
         </div>
-        <div class="top-right-corner" id="cornerActionSlot"></div>
+        <div class="top-right-corner" id="cornerActionSlot">
+          <button type="button" class="action-btn leaderboard-corner active-panel" id="toggleLeaderboardBtn" onclick="toggleLeaderboard()">Leaderboard</button>
+        </div>
       </div>
 
       <div class="section-label">Select Your Legion or Paramilitary Unit</div>
       <div class="legion-buttons" id="buttonBar"></div>
     </div>
 
-    <div class="plaque">
+    <div class="plaque" id="leaderboardPlaque">
       <div class="section-label">Unit Member Leaderboard (Most Members)</div>
       <div class="leaderboard-list" id="leaderboardBar"></div>
     </div>
@@ -752,6 +770,7 @@
     let selectedGroupId = "35257285";
     let currentFiltered = [];
     let showingAllMembers = false;
+    let showingLeaderboard = true;
     let lastUpdatedTimestamp = null;
     let statusPrefix = "";
     let statusSuffix = "";
@@ -767,25 +786,17 @@
       return fallbackIdx === -1 ? 999 : 100 + fallbackIdx;
     }
 
-    function ensureUnitLinkButton() {
-      const slot = document.getElementById("cornerActionSlot");
-      if (!slot) return null;
-
-      let linkBtn = document.getElementById("openRobloxBtn");
-      if (!linkBtn) {
-        linkBtn = document.createElement("a");
-        linkBtn.id = "openRobloxBtn";
-        linkBtn.className = "action-btn roblox-corner";
-        linkBtn.target = "_blank";
-        linkBtn.rel = "noopener";
-        slot.appendChild(linkBtn);
+    function toggleLeaderboard() {
+      showingLeaderboard = !showingLeaderboard;
+      const plaque = document.getElementById("leaderboardPlaque");
+      const btn = document.getElementById("toggleLeaderboardBtn");
+      if (plaque) {
+        plaque.style.display = showingLeaderboard ? "" : "none";
       }
-
-      const unitName = getUnitName(selectedGroupId);
-      linkBtn.href = `https://www.roblox.com/communities/${encodeURIComponent(selectedGroupId)}`;
-      linkBtn.textContent = "Roblox Group ↗";
-      linkBtn.title = `Open ${unitName} on Roblox`;
-      return linkBtn;
+      if (btn) {
+        btn.classList.toggle("active-panel", showingLeaderboard);
+        btn.textContent = showingLeaderboard ? "Leaderboard" : "Show Leaderboard";
+      }
     }
 
     function renderLeaderboard() {
@@ -818,7 +829,7 @@
         const countText = item.count === null ? "Pending" : `${item.count} Members`;
         const pct = item.count === null ? 0 : Math.max(8, Math.round((item.count / maxCount) * 100));
         const iconHtml = groupIcons[item.gid]
-          ? `<img class="legion-icon" src="${groupIcons[item.gid]}" alt="" />`
+          ? `<img class="lb-icon" src="${groupIcons[item.gid]}" alt="" />`
           : "";
 
         return `
@@ -1038,7 +1049,6 @@
         btn.onclick = () => selectUnit(gid);
         bar.appendChild(btn);
       });
-      ensureUnitLinkButton();
     }
 
     async function ensureRosterLoaded() {
@@ -1069,7 +1079,6 @@
     }
 
     function render() {
-      ensureUnitLinkButton();
       renderLeaderboard();
       const myGroupName = groups[selectedGroupId] || "Your Unit";
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
