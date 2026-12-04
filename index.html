@@ -248,27 +248,42 @@
       if (text) document.getElementById("statusLabel").textContent = text;
     }
 
+    async function fetchWithTimeout(url, ms = 9000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        return res;
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
     async function fetchRobloxJson(targetUrl) {
       const proxies = [
-        (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
-        (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`
+        (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
+        (u) => `https://thingproxy.freeboard.io/fetch/${u}`,
+        (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`
       ];
 
-      for (let attempt = 0; attempt < 4; attempt++) {
+      for (let attempt = 0; attempt < 6; attempt++) {
         const proxyUrl = proxies[attempt % proxies.length](targetUrl);
         try {
-          const res = await fetch(proxyUrl);
+          const res = await fetchWithTimeout(proxyUrl, 9000);
           if (res.status === 429) {
-            await new Promise((r) => setTimeout(r, 4000));
+            await new Promise((r) => setTimeout(r, 3000));
             continue;
           }
           if (!res.ok) throw new Error("HTTP " + res.status);
-          return await res.json();
+          const data = await res.json();
+          if (data && Array.isArray(data.data)) return data;
         } catch (err) {
-          await new Promise((r) => setTimeout(r, 1500));
+          await new Promise((r) => setTimeout(r, 800));
         }
       }
-      throw new Error("Failed to fetch from Roblox API after retries.");
+      throw new Error("Roblox proxy timed out. Wait 15 seconds and click Run Audit Scan again.");
     }
 
     async function getGroupMembers(groupId) {
