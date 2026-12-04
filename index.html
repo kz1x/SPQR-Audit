@@ -3,73 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Second Augustan Legion - Roster Audit</title>
+  <title>Universal Legion & Paramilitary Audit</title>
   <style>
-    body { margin: 0; background: #0f1115; color: #e6e8ee; font-family: sans-serif; padding: 24px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 900px; }
-    .card { background: #171a21; border: 1px solid #262b36; border-radius: 10px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    h1 { margin: 0 0 4px 0; font-size: 1.3rem; }
+    body { margin: 0; background: #0f1115; color: #e6e8ee; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 980px; }
+    .card { background: #171a21; border: 1px solid #262b36; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0 0 4px 0; font-size: 1.35rem; }
     p { margin: 0; color: #8b93a7; font-size: 0.9rem; }
-    button { background: #c93b3b; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-    button:hover { background: #e04848; }
-    table { width: 100%; border-collapse: collapse; background: #171a21; border: 1px solid #262b36; border-radius: 10px; overflow: hidden; }
-    th, td { padding: 12px 16px; border-bottom: 1px solid #262b36; text-align: left; font-size: 0.9rem; }
-    th { color: #8b93a7; font-size: 0.8rem; text-transform: uppercase; }
+    .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #8b93a7; font-weight: 700; margin-bottom: 10px; }
+    .legion-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .legion-btn {
+      background: #232834;
+      color: #e6e8ee;
+      border: 1px solid #323949;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .legion-btn:hover { background: #2e3545; border-color: #4b556d; }
+    .legion-btn.active { background: #c93b3b; border-color: #e04848; color: #fff; }
+    .restricted-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid #262b36; font-size: 0.85rem; color: #8b93a7; }
+    .restricted-note strong { color: #e6e8ee; }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    input { background: #171a21; border: 1px solid #262b36; color: #e6e8ee; padding: 10px 14px; border-radius: 7px; font-size: 0.9rem; flex: 1; min-width: 220px; }
+    .copy-btn { background: #232834; color: #fff; border: 1px solid #323949; padding: 10px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .copy-btn:hover { background: #2e3545; }
+    .badge { background: #232834; padding: 9px 14px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; color: #ff6b6b; }
+    .badge.clean { color: #2ea043; }
+
+    .table-wrap { background: #171a21; border: 1px solid #262b36; border-radius: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid #262b36; }
+    th { color: #8b93a7; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
     a { color: #6ea8fe; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">
-      <div>
-        <h1>The Second Augustan Legion — Group Audit</h1>
-        <p id="updated">Loading latest scan...</p>
+      <div class="top-bar">
+        <div>
+          <h1>Universal Legion &amp; Paramilitary Audit</h1>
+          <p id="updated">Loading latest scan...</p>
+        </div>
+        <button class="copy-btn" id="copyBtn" onclick="copyList()">Copy List</button>
       </div>
-      <button onclick="copyList()">Copy List</button>
+
+      <div class="label">Select Your Legion / Paramilitary:</div>
+      <div class="legion-buttons" id="buttonBar"></div>
+      <div class="restricted-note" id="restrictedInfo"></div>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Roblox User</th>
-          <th>Legion Rank</th>
-          <th>Restricted Group</th>
-          <th>Their Rank</th>
-        </tr>
-      </thead>
-      <tbody id="tbody">
-        <tr><td colspan="4">Loading...</td></tr>
-      </tbody>
-    </table>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search username, rank, or group..." oninput="render()" />
+      <div id="countBadge" class="badge">0 Flagged</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Roblox User</th>
+            <th id="colYourRank">Your Rank</th>
+            <th>Found In (Restricted Group)</th>
+            <th>Their Rank There</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="4">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <script>
-    let rows = [];
+    let allRows = [];
+    let groups = {};
+    let selectedGroupId = "35257285";
+    let currentFiltered = [];
+
     fetch("results.json?t=" + Date.now())
       .then(r => r.json())
       .then(data => {
-        rows = data.overlaps || [];
-        document.getElementById("updated").textContent = `Last updated: ${data.updated} (${rows.length} flagged)`;
-        const tbody = document.getElementById("tbody");
-        if (!rows.length) {
-          tbody.innerHTML = `<tr><td colspan="4">No overlapping members found.</td></tr>`;
-          return;
+        allRows = data.overlaps || [];
+        groups = data.groups || {};
+        document.getElementById("updated").textContent = `Last updated: ${data.updated}`;
+
+        if (!groups[selectedGroupId]) {
+          selectedGroupId = Object.keys(groups)[0];
         }
-        tbody.innerHTML = rows.map(r => `
-          <tr>
-            <td><a href="https://www.roblox.com/users/${r.userId}/profile" target="_blank">${r.username}</a></td>
-            <td>${r.yourRole}</td>
-            <td><a href="https://www.roblox.com/communities/${r.groupId}" target="_blank">${r.groupName}</a></td>
-            <td>${r.rivalRole}</td>
-          </tr>
-        `).join("");
+
+        buildButtons();
+        render();
       })
       .catch(() => {
-        document.getElementById("updated").textContent = "Waiting for first scan to finish...";
+        document.getElementById("updated").textContent = "Waiting for scan to finish...";
       });
 
+    function buildButtons() {
+      const bar = document.getElementById("buttonBar");
+      bar.innerHTML = "";
+      Object.entries(groups).forEach(([gid, name]) => {
+        const btn = document.createElement("button");
+        btn.className = "legion-btn" + (gid === selectedGroupId ? " active" : "");
+        btn.textContent = name;
+        btn.onclick = () => {
+          selectedGroupId = gid;
+          buildButtons();
+          render();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function render() {
+      const myGroupName = groups[selectedGroupId] || "Your Group";
+      const otherNames = Object.entries(groups)
+        .filter(([gid]) => gid !== selectedGroupId)
+        .map(([, name]) => name);
+
+      document.getElementById("restrictedInfo").innerHTML =
+        `Checking <strong>${myGroupName}</strong> against restricted groups: <strong>${otherNames.join(", ")}</strong>`;
+      document.getElementById("colYourRank").textContent = `${myGroupName} Rank`;
+
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tbody = document.getElementById("tbody");
+      const badge = document.getElementById("countBadge");
+
+      currentFiltered = allRows.filter(r => {
+        if (String(r.primaryGroupId) !== selectedGroupId) return false;
+        return (
+          r.username.toLowerCase().includes(query) ||
+          r.otherGroupName.toLowerCase().includes(query) ||
+          r.primaryRole.toLowerCase().includes(query) ||
+          r.otherRole.toLowerCase().includes(query)
+        );
+      });
+
+      badge.textContent = `${currentFiltered.length} Flagged`;
+      badge.className = "badge " + (currentFiltered.length === 0 ? "clean" : "");
+
+      if (!currentFiltered.length) {
+        tbody.innerHTML = `<tr><td colspan="4">No overlapping members found for ${myGroupName}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = currentFiltered.map(r => `
+        <tr>
+          <td><a href="https://www.roblox.com/users/${r.userId}/profile" target="_blank" rel="noopener">${r.username}</a></td>
+          <td>${r.primaryRole}</td>
+          <td><a href="https://www.roblox.com/communities/${r.otherGroupId}" target="_blank" rel="noopener">${r.otherGroupName}</a></td>
+          <td>${r.otherRole}</td>
+        </tr>
+      `).join("");
+    }
+
     function copyList() {
-      const text = rows.map(r => `${r.username} | Legion: ${r.yourRole} | In: ${r.groupName} (${r.rivalRole})`).join("\n");
+      if (!currentFiltered.length) return;
+      const text = currentFiltered
+        .map(r => `${r.username} | ${r.primaryGroupName}: ${r.primaryRole} | Restricted: ${r.otherGroupName} (${r.otherRole})`)
+        .join("\n");
       navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy List"), 1500);
     }
   </script>
 </body>
