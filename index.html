@@ -603,7 +603,8 @@
           members.set(e.user.userId, {
             userId: e.user.userId,
             username: e.user.username,
-            role: e.role.name
+            role: e.role.name,
+            rank: e.role.rank
           });
         }
         cursor = data.nextPageCursor;
@@ -762,10 +763,12 @@
           return;
         }
 
-        const membersList = Array.from(roster.values()).filter(m =>
-          m.username.toLowerCase().includes(query) ||
-          m.role.toLowerCase().includes(query)
-        );
+        const membersList = Array.from(roster.values())
+          .filter(m =>
+            m.username.toLowerCase().includes(query) ||
+            m.role.toLowerCase().includes(query)
+          )
+          .sort((a, b) => (b.rank - a.rank) || a.username.localeCompare(b.username, undefined, { sensitivity: "base" }));
 
         badge.textContent = `${membersList.length} Members`;
         badge.className = "badge neutral";
