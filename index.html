@@ -429,6 +429,11 @@
       border-bottom: 1px solid var(--gold-dim);
     }
 
+    th.restricted-col {
+      color: #ff6b6b;
+      text-shadow: 0 0 10px rgba(224, 72, 72, 0.35);
+    }
+
     td {
       padding: 13px 18px;
       border-bottom: 1px solid rgba(201, 162, 75, 0.12);
@@ -521,7 +526,7 @@
             <tr>
               <th>Legionnaire</th>
               <th id="colYourRank">Unit Rank</th>
-              <th>Found In (Restricted Unit)</th>
+              <th class="restricted-col">Found In (Restricted Unit)</th>
               <th>Foreign Rank</th>
             </tr>
           </thead>
@@ -1108,7 +1113,7 @@
         <tr>
           <th>Legionnaire</th>
           <th>${myGroupName} Rank</th>
-          <th>Found In (Restricted Unit)</th>
+          <th class="restricted-col">Found In (Restricted Unit)</th>
           <th>Foreign Rank</th>
         </tr>
       `;
