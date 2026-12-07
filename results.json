@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 01:30 PM PST",
+  "updated": "2026-12-06 07:04 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -29,6 +29,16 @@
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Milites"
+    },
+    {
+      "userId": 500139355,
+      "username": "TacticxlFin",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Sesquiplicarius"
     },
     {
       "userId": 96416105,
@@ -89,6 +99,16 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Tiro"
+    },
+    {
+      "userId": 500139355,
+      "username": "TacticxlFin",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Sesquiplicarius",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
     },
     {
       "userId": 3517094466,
