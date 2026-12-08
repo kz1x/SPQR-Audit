@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 06:49 AM PST",
+  "updated": "2026-12-07 08:02 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -49,6 +49,16 @@
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
       "otherRole": "Exploratore"
+    },
+    {
+      "userId": 2879135223,
+      "username": "rankingxiv",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Hastillarius",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Triplicarius"
     },
     {
       "userId": 5310977095,
@@ -109,6 +119,16 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Member"
+    },
+    {
+      "userId": 2879135223,
+      "username": "rankingxiv",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Triplicarius",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Hastillarius"
     },
     {
       "userId": 3517094466,
