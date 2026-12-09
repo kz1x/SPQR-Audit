@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 08:19 AM PST",
+  "updated": "2026-12-08 06:19 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -10,6 +10,16 @@
     "4762265": "Twenty-First Predator Legion"
   },
   "overlaps": [
+    {
+      "userId": 119752180,
+      "username": "ArchonZrastos",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Member"
+    },
     {
       "userId": 246605362,
       "username": "XFAS03",
@@ -38,7 +48,7 @@
       "primaryRole": "Member",
       "otherGroupId": 4762276,
       "otherGroupName": "Urban Cohorts",
-      "otherRole": "Sesquiplicarius"
+      "otherRole": "Triplicarius"
     },
     {
       "userId": 96416105,
@@ -115,7 +125,7 @@
       "username": "TacticxlFin",
       "primaryGroupId": 4762276,
       "primaryGroupName": "Urban Cohorts",
-      "primaryRole": "Sesquiplicarius",
+      "primaryRole": "Triplicarius",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Member"
@@ -139,6 +149,16 @@
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
       "otherRole": "Auxilia"
+    },
+    {
+      "userId": 119752180,
+      "username": "ArchonZrastos",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
     },
     {
       "userId": 5310977095,
