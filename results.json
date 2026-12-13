@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 03:46 PM PST",
+  "updated": "2026-12-13 04:12 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -28,7 +28,7 @@
       "primaryRole": "Tiro",
       "otherGroupId": 4762276,
       "otherGroupName": "Urban Cohorts",
-      "otherRole": "Member"
+      "otherRole": "Tiro"
     },
     {
       "userId": 402083178,
@@ -145,7 +145,7 @@
       "username": "XFAS03",
       "primaryGroupId": 4762276,
       "primaryGroupName": "Urban Cohorts",
-      "primaryRole": "Member",
+      "primaryRole": "Tiro",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Tiro"
