@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 04:12 AM PST",
+  "updated": "2026-12-13 08:11 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -10,6 +10,16 @@
     "4762265": "Twenty-First Predator Legion"
   },
   "overlaps": [
+    {
+      "userId": 944193023,
+      "username": "Adelhardvx",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Legate Legionis",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Legatus Legionis"
+    },
     {
       "userId": 119752180,
       "username": "ArchonZrastos",
@@ -179,6 +189,16 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Member"
+    },
+    {
+      "userId": 944193023,
+      "username": "Adelhardvx",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Legatus Legionis",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Legate Legionis"
     },
     {
       "userId": 5310977095,
