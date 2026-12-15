@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 02:02 PM PST",
+  "updated": "2026-12-15 08:28 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -81,31 +81,11 @@
       "otherRole": "Auxillia"
     },
     {
-      "userId": 1993530283,
-      "username": "invictadras",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Dux",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Evocati Augusti"
-    },
-    {
-      "userId": 1993530283,
-      "username": "invictadras",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Dux",
-      "otherGroupId": 4762265,
-      "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Dux Britannia Legio"
-    },
-    {
       "userId": 3692613646,
       "username": "Grandgruntmaam",
       "primaryGroupId": 35257285,
       "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Auxilia",
+      "primaryRole": "Primus Pilus",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Primus Pilus"
@@ -129,26 +109,6 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Speculatore"
-    },
-    {
-      "userId": 1993530283,
-      "username": "invictadras",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Evocati Augusti",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Dux"
-    },
-    {
-      "userId": 1993530283,
-      "username": "invictadras",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Evocati Augusti",
-      "otherGroupId": 4762265,
-      "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Dux Britannia Legio"
     },
     {
       "userId": 3517094466,
@@ -228,27 +188,7 @@
       "primaryRole": "Primus Pilus",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Auxilia"
-    },
-    {
-      "userId": 1993530283,
-      "username": "invictadras",
-      "primaryGroupId": 4762265,
-      "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Dux Britannia Legio",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Dux"
-    },
-    {
-      "userId": 1993530283,
-      "username": "invictadras",
-      "primaryGroupId": 4762265,
-      "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Dux Britannia Legio",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Evocati Augusti"
+      "otherRole": "Primus Pilus"
     }
   ]
 }
