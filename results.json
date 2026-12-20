@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 11:55 AM PST",
+  "updated": "2026-12-20 03:10 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -41,16 +41,6 @@
       "otherRole": "Milites"
     },
     {
-      "userId": 96416105,
-      "username": "steliossouls",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Speculatore",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Exploratore"
-    },
-    {
       "userId": 5310977095,
       "username": "ml_malakas99",
       "primaryGroupId": 35257285,
@@ -79,16 +69,6 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Tiro"
-    },
-    {
-      "userId": 96416105,
-      "username": "steliossouls",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Exploratore",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Speculatore"
     },
     {
       "userId": 3517094466,
