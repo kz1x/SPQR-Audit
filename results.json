@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 08:34 PM PST",
+  "updated": "2026-12-21 04:43 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -15,7 +15,7 @@
       "username": "Adelhardvx",
       "primaryGroupId": 35257285,
       "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Legate Legionis",
+      "primaryRole": "Auxilia",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Legatus Legionis"
@@ -55,7 +55,7 @@
       "username": "Grandgruntmaam",
       "primaryGroupId": 35257285,
       "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Primus Pilus",
+      "primaryRole": "Auxilia",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Primus Pilus"
@@ -108,7 +108,7 @@
       "primaryRole": "Legatus Legionis",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Legate Legionis"
+      "otherRole": "Auxilia"
     },
     {
       "userId": 5310977095,
@@ -128,7 +128,7 @@
       "primaryRole": "Primus Pilus",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Primus Pilus"
+      "otherRole": "Auxilia"
     }
   ]
 }
