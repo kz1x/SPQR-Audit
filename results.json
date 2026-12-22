@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 10:53 AM PST",
+  "updated": "2026-12-22 03:42 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -10,16 +10,6 @@
     "4762265": "Twenty-First Predator Legion"
   },
   "overlaps": [
-    {
-      "userId": 944193023,
-      "username": "Adelhardvx",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Auxilia",
-      "otherGroupId": 4762265,
-      "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Legatus Legionis"
-    },
     {
       "userId": 119752180,
       "username": "ArchonZrastos",
@@ -39,16 +29,6 @@
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Milites"
-    },
-    {
-      "userId": 310604373,
-      "username": "Noblelyn",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Member",
-      "otherGroupId": 4762276,
-      "otherGroupName": "Urban Cohorts",
-      "otherRole": "Member"
     },
     {
       "userId": 5310977095,
@@ -115,20 +95,10 @@
       "username": "Bakyl",
       "primaryGroupId": 35257285,
       "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Auxilia",
-      "otherGroupId": 4762260,
-      "otherGroupName": "Twelfth Thunderbolt Legion",
-      "otherRole": "Auxillia"
-    },
-    {
-      "userId": 34979499,
-      "username": "Bakyl",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Auxilia",
+      "primaryRole": "Emperor",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Auxillia"
+      "otherRole": "Princeps Civitatis"
     },
     {
       "userId": 2816494105,
@@ -231,16 +201,6 @@
       "otherRole": "Member"
     },
     {
-      "userId": 310604373,
-      "username": "Noblelyn",
-      "primaryGroupId": 4762276,
-      "primaryGroupName": "Urban Cohorts",
-      "primaryRole": "Member",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Member"
-    },
-    {
       "userId": 2816494105,
       "username": "pabloxxxFlavia",
       "primaryGroupId": 4762276,
@@ -291,26 +251,6 @@
       "otherRole": "Member"
     },
     {
-      "userId": 34979499,
-      "username": "Bakyl",
-      "primaryGroupId": 4762260,
-      "primaryGroupName": "Twelfth Thunderbolt Legion",
-      "primaryRole": "Auxillia",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Auxilia"
-    },
-    {
-      "userId": 34979499,
-      "username": "Bakyl",
-      "primaryGroupId": 4762260,
-      "primaryGroupName": "Twelfth Thunderbolt Legion",
-      "primaryRole": "Auxillia",
-      "otherGroupId": 4762265,
-      "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Auxillia"
-    },
-    {
       "userId": 119752180,
       "username": "ArchonZrastos",
       "primaryGroupId": 4762265,
@@ -319,16 +259,6 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Member"
-    },
-    {
-      "userId": 944193023,
-      "username": "Adelhardvx",
-      "primaryGroupId": 4762265,
-      "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Legatus Legionis",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Auxilia"
     },
     {
       "userId": 5310977095,
@@ -395,20 +325,10 @@
       "username": "Bakyl",
       "primaryGroupId": 4762265,
       "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Auxillia",
+      "primaryRole": "Princeps Civitatis",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Auxilia"
-    },
-    {
-      "userId": 34979499,
-      "username": "Bakyl",
-      "primaryGroupId": 4762265,
-      "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Auxillia",
-      "otherGroupId": 4762260,
-      "otherGroupName": "Twelfth Thunderbolt Legion",
-      "otherRole": "Auxillia"
+      "otherRole": "Emperor"
     }
   ]
 }
