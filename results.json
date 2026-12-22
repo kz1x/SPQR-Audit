@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 03:06 AM PST",
+  "updated": "2026-12-22 10:53 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -41,6 +41,16 @@
       "otherRole": "Milites"
     },
     {
+      "userId": 310604373,
+      "username": "Noblelyn",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Member"
+    },
+    {
       "userId": 5310977095,
       "username": "ml_malakas99",
       "primaryGroupId": 35257285,
@@ -49,6 +59,46 @@
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Auxillia"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Member"
     },
     {
       "userId": 3692613646,
@@ -61,6 +111,36 @@
       "otherRole": "Primus Pilus"
     },
     {
+      "userId": 34979499,
+      "username": "Bakyl",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 34979499,
+      "username": "Bakyl",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 2816494105,
+      "username": "pabloxxxFlavia",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Exploratore",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Member"
+    },
+    {
       "userId": 402083178,
       "username": "Virtual_Lego",
       "primaryGroupId": 7497516,
@@ -69,6 +149,166 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Tiro"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Member",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Member",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Member",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Member",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Member",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Member",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 310604373,
+      "username": "Noblelyn",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 2816494105,
+      "username": "pabloxxxFlavia",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Member",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Exploratore"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 34979499,
+      "username": "Bakyl",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 34979499,
+      "username": "Bakyl",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Auxillia"
     },
     {
       "userId": 119752180,
@@ -101,6 +341,46 @@
       "otherRole": "Auxilia"
     },
     {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 538388670,
+      "username": "SeptZrastos",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Auxillia"
+    },
+    {
       "userId": 3692613646,
       "username": "Grandgruntmaam",
       "primaryGroupId": 4762265,
@@ -109,6 +389,26 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Auxilia"
+    },
+    {
+      "userId": 34979499,
+      "username": "Bakyl",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 34979499,
+      "username": "Bakyl",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Auxillia"
     }
   ]
 }
