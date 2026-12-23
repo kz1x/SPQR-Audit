@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 09:12 PM PST",
+  "updated": "2026-12-23 05:18 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -98,7 +98,7 @@
       "primaryRole": "Auxilia",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Quaestor"
+      "otherRole": "Miles"
     },
     {
       "userId": 34979499,
@@ -335,7 +335,7 @@
       "username": "Grandgruntmaam",
       "primaryGroupId": 4762265,
       "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Quaestor",
+      "primaryRole": "Miles",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Auxilia"
