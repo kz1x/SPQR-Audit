@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 03:42 PM PST",
+  "updated": "2026-12-22 09:12 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -81,6 +81,16 @@
       "otherRole": "Member"
     },
     {
+      "userId": 1614425414,
+      "username": "NyxZrastos",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Dux",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Member"
+    },
+    {
       "userId": 3692613646,
       "username": "Grandgruntmaam",
       "primaryGroupId": 35257285,
@@ -88,7 +98,7 @@
       "primaryRole": "Auxilia",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Primus Pilus"
+      "otherRole": "Quaestor"
     },
     {
       "userId": 34979499,
@@ -261,6 +271,16 @@
       "otherRole": "Member"
     },
     {
+      "userId": 1614425414,
+      "username": "NyxZrastos",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Dux"
+    },
+    {
       "userId": 5310977095,
       "username": "ml_malakas99",
       "primaryGroupId": 4762265,
@@ -315,7 +335,7 @@
       "username": "Grandgruntmaam",
       "primaryGroupId": 4762265,
       "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Primus Pilus",
+      "primaryRole": "Quaestor",
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Auxilia"
