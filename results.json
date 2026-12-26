@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 09:27 AM PST",
+  "updated": "2026-12-26 01:30 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -91,6 +91,66 @@
       "otherRole": "Miles"
     },
     {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Tribunus Angusticlavius"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
       "userId": 2816494105,
       "username": "pabloxxxFlavia",
       "primaryGroupId": 7497516,
@@ -98,7 +158,7 @@
       "primaryRole": "Exploratore",
       "otherGroupId": 4762276,
       "otherGroupName": "Urban Cohorts",
-      "otherRole": "Member"
+      "otherRole": "Evocati"
     },
     {
       "userId": 402083178,
@@ -191,14 +251,134 @@
       "otherRole": "Member"
     },
     {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Tribunus Angusticlavius"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Auxillia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Member",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Member",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Member",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Auxillia"
+    },
+    {
       "userId": 2816494105,
       "username": "pabloxxxFlavia",
       "primaryGroupId": 4762276,
       "primaryGroupName": "Urban Cohorts",
-      "primaryRole": "Member",
+      "primaryRole": "Evocati",
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Exploratore"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Tribunus Angusticlavius",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Tribunus Angusticlavius",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Tribunus Angusticlavius",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Princeps Iuventutis"
     },
     {
       "userId": 538388670,
@@ -309,6 +489,66 @@
       "otherGroupId": 35257285,
       "otherGroupName": "The Second Augustan Legion",
       "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 596056345,
+      "username": "Vibullius",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Auxillia",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Member"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Tribunus Angusticlavius"
     }
   ]
 }
