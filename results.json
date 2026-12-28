@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 12:28 PM PST",
+  "updated": "2026-12-27 04:43 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -108,6 +108,16 @@
       "primaryRole": "Princeps Iuventutis",
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 35257285,
+      "primaryGroupName": "The Second Augustan Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
       "otherRole": "Princeps Iuventutis"
     },
     {
@@ -256,6 +266,16 @@
       "primaryGroupId": 4762273,
       "primaryGroupName": "Praetorian Guard",
       "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Princeps Iuventutis",
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Princeps Iuventutis"
@@ -329,6 +349,36 @@
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Member"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 35257285,
+      "otherGroupName": "The Second Augustan Legion",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762260,
+      "primaryGroupName": "Twelfth Thunderbolt Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762265,
+      "otherGroupName": "Twenty-First Predator Legion",
+      "otherRole": "Princeps Iuventutis"
     },
     {
       "userId": 1614425414,
@@ -428,6 +478,16 @@
       "primaryRole": "Princeps Iuventutis",
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
+      "otherRole": "Princeps Iuventutis"
+    },
+    {
+      "userId": 5185747008,
+      "username": "Macrinvs",
+      "primaryGroupId": 4762265,
+      "primaryGroupName": "Twenty-First Predator Legion",
+      "primaryRole": "Princeps Iuventutis",
+      "otherGroupId": 4762260,
+      "otherGroupName": "Twelfth Thunderbolt Legion",
       "otherRole": "Princeps Iuventutis"
     }
   ]
