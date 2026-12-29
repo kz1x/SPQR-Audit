@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 10:42 AM PST",
+  "updated": "2026-12-28 06:13 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -201,6 +201,16 @@
       "otherRole": "Auxilia"
     },
     {
+      "userId": 350674363,
+      "username": "liamthe770",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Optio",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Auxilia"
+    },
+    {
       "userId": 590331467,
       "username": "vultdras",
       "primaryGroupId": 4762273,
@@ -249,6 +259,16 @@
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Member"
+    },
+    {
+      "userId": 350674363,
+      "username": "liamthe770",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Optio"
     },
     {
       "userId": 5185747008,
