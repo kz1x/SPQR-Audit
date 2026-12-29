@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 02:32 AM PST",
+  "updated": "2026-12-29 10:37 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -131,16 +131,6 @@
       "otherRole": "Princeps Iuventutis"
     },
     {
-      "userId": 2816494105,
-      "username": "pabloxxxFlavia",
-      "primaryGroupId": 7497516,
-      "primaryGroupName": "Lictors Guild",
-      "primaryRole": "Auxilia",
-      "otherGroupId": 4762276,
-      "otherGroupName": "Urban Cohorts",
-      "otherRole": "Evocati"
-    },
-    {
       "userId": 402083178,
       "username": "Virtual_Lego",
       "primaryGroupId": 7497516,
@@ -208,7 +198,7 @@
       "primaryRole": "Optio",
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
-      "otherRole": "Auxilia"
+      "otherRole": "Tiro"
     },
     {
       "userId": 590331467,
@@ -265,7 +255,7 @@
       "username": "liamthe770",
       "primaryGroupId": 4762273,
       "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Auxilia",
+      "primaryRole": "Tiro",
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Optio"
@@ -319,16 +309,6 @@
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Member"
-    },
-    {
-      "userId": 2816494105,
-      "username": "pabloxxxFlavia",
-      "primaryGroupId": 4762276,
-      "primaryGroupName": "Urban Cohorts",
-      "primaryRole": "Evocati",
-      "otherGroupId": 7497516,
-      "otherGroupName": "Lictors Guild",
-      "otherRole": "Auxilia"
     },
     {
       "userId": 538388670,
