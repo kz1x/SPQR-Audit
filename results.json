@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 10:37 AM PST",
+  "updated": "2026-12-29 04:12 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -39,16 +39,6 @@
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Auxilia"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 35257285,
-      "primaryGroupName": "The Second Augustan Legion",
-      "primaryRole": "Member",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Member"
     },
     {
       "userId": 538388670,
@@ -156,16 +146,6 @@
       "primaryGroupId": 7497516,
       "primaryGroupName": "Lictors Guild",
       "primaryRole": "Auxilia",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Member"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 7497516,
-      "primaryGroupName": "Lictors Guild",
-      "primaryRole": "Auxilia",
       "otherGroupId": 4762260,
       "otherGroupName": "Twelfth Thunderbolt Legion",
       "otherRole": "Auxillia"
@@ -179,16 +159,6 @@
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Member"
-    },
-    {
-      "userId": 590331467,
-      "username": "vultdras",
-      "primaryGroupId": 7497516,
-      "primaryGroupName": "Lictors Guild",
-      "primaryRole": "Auxilia",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Auxilia"
     },
     {
       "userId": 350674363,
@@ -199,56 +169,6 @@
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
       "otherRole": "Tiro"
-    },
-    {
-      "userId": 590331467,
-      "username": "vultdras",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Auxilia",
-      "otherGroupId": 7497516,
-      "otherGroupName": "Lictors Guild",
-      "otherRole": "Auxilia"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Member",
-      "otherGroupId": 35257285,
-      "otherGroupName": "The Second Augustan Legion",
-      "otherRole": "Member"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Member",
-      "otherGroupId": 7497516,
-      "otherGroupName": "Lictors Guild",
-      "otherRole": "Auxilia"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Member",
-      "otherGroupId": 4762260,
-      "otherGroupName": "Twelfth Thunderbolt Legion",
-      "otherRole": "Auxillia"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 4762273,
-      "primaryGroupName": "Praetorian Guard",
-      "primaryRole": "Member",
-      "otherGroupId": 4762265,
-      "otherGroupName": "Twenty-First Predator Legion",
-      "otherRole": "Member"
     },
     {
       "userId": 350674363,
@@ -329,16 +249,6 @@
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Auxilia"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 4762260,
-      "primaryGroupName": "Twelfth Thunderbolt Legion",
-      "primaryRole": "Auxillia",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Member"
     },
     {
       "userId": 538388670,
@@ -429,16 +339,6 @@
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
       "otherRole": "Auxilia"
-    },
-    {
-      "userId": 538388670,
-      "username": "SeptZrastos",
-      "primaryGroupId": 4762265,
-      "primaryGroupName": "Twenty-First Predator Legion",
-      "primaryRole": "Member",
-      "otherGroupId": 4762273,
-      "otherGroupName": "Praetorian Guard",
-      "otherRole": "Member"
     },
     {
       "userId": 538388670,
