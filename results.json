@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 02:20 AM PST",
+  "updated": "2026-12-31 10:29 AM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -121,6 +121,16 @@
       "otherRole": "Princeps Iuventutis"
     },
     {
+      "userId": 1256282722,
+      "username": "TheNinjaMaster324",
+      "primaryGroupId": 7497516,
+      "primaryGroupName": "Lictors Guild",
+      "primaryRole": "Auxilia",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Sesquiplicarius"
+    },
+    {
       "userId": 402083178,
       "username": "Virtual_Lego",
       "primaryGroupId": 7497516,
@@ -169,6 +179,16 @@
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
       "otherRole": "Tiro"
+    },
+    {
+      "userId": 1256282722,
+      "username": "TheNinjaMaster324",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Sesquiplicarius",
+      "otherGroupId": 7497516,
+      "otherGroupName": "Lictors Guild",
+      "otherRole": "Auxilia"
     },
     {
       "userId": 350674363,
