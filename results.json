@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 04:04 PM PST",
+  "updated": "2026-12-31 11:55 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -175,7 +175,7 @@
       "username": "liamthe770",
       "primaryGroupId": 7497516,
       "primaryGroupName": "Lictors Guild",
-      "primaryRole": "Optio",
+      "primaryRole": "Exploratore",
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
       "otherRole": "Tiro"
@@ -198,7 +198,7 @@
       "primaryRole": "Tiro",
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
-      "otherRole": "Optio"
+      "otherRole": "Exploratore"
     },
     {
       "userId": 5185747008,
