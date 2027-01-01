@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 08:28 AM PST",
+  "updated": "2027-01-01 02:35 PM PST",
   "groups": {
     "35257285": "The Second Augustan Legion",
     "7497516": "Lictors Guild",
@@ -175,10 +175,20 @@
       "username": "liamthe770",
       "primaryGroupId": 7497516,
       "primaryGroupName": "Lictors Guild",
-      "primaryRole": "Exploratore",
+      "primaryRole": "Optio",
       "otherGroupId": 4762273,
       "otherGroupName": "Praetorian Guard",
       "otherRole": "Tiro"
+    },
+    {
+      "userId": 103446883,
+      "username": "TuckVictricius",
+      "primaryGroupId": 4762273,
+      "primaryGroupName": "Praetorian Guard",
+      "primaryRole": "Centuriones",
+      "otherGroupId": 4762276,
+      "otherGroupName": "Urban Cohorts",
+      "otherRole": "Evocati"
     },
     {
       "userId": 1256282722,
@@ -198,7 +208,7 @@
       "primaryRole": "Tiro",
       "otherGroupId": 7497516,
       "otherGroupName": "Lictors Guild",
-      "otherRole": "Exploratore"
+      "otherRole": "Optio"
     },
     {
       "userId": 5185747008,
@@ -249,6 +259,16 @@
       "otherGroupId": 4762265,
       "otherGroupName": "Twenty-First Predator Legion",
       "otherRole": "Member"
+    },
+    {
+      "userId": 103446883,
+      "username": "TuckVictricius",
+      "primaryGroupId": 4762276,
+      "primaryGroupName": "Urban Cohorts",
+      "primaryRole": "Evocati",
+      "otherGroupId": 4762273,
+      "otherGroupName": "Praetorian Guard",
+      "otherRole": "Centuriones"
     },
     {
       "userId": 538388670,
